@@ -27,6 +27,7 @@ use Akawaka\SyliusSEOPlugin\EventListener\ImageAltListener;
 use Akawaka\SyliusSEOPlugin\Controller\SitemapController;
 use Akawaka\SyliusSEOPlugin\Doctrine\SlugChangeRedirectListener;
 use Akawaka\SyliusSEOPlugin\Integration\Cms\CmsPages;
+use Akawaka\SyliusSEOPlugin\Integration\OpenSearch\SearchPage;
 use Akawaka\SyliusSEOPlugin\EventListener\ChannelSavedListener;
 use Akawaka\SyliusSEOPlugin\EventListener\NotFoundRedirectListener;
 use Akawaka\SyliusSEOPlugin\Form\Type\RedirectType;
@@ -74,6 +75,7 @@ return static function (ContainerConfigurator $container): void {
         service('sylius.context.locale'),
         '%akawaka_sylius_seo.structured_data%',
         service(ChannelSeoSettingsManager::class),
+        service(SearchPage::class)->nullOnInvalid(),
     ]);
 
     $services->set(SitemapGenerator::class)->args([

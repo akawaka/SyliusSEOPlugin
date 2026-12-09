@@ -32,6 +32,11 @@ final class AkawakaSyliusSEOExtension extends Extension implements PrependExtens
         if (is_array($bundles) && isset($bundles['AkawakaSyliusCMSPlugin'])) {
             $loader->load('cms.php');
         }
+
+        // Optional integration: the SEO plugin never requires the OpenSearch plugin either.
+        if (is_array($bundles) && isset($bundles['AKAWAKASyliusOpenSearchPlugin'])) {
+            $loader->load('opensearch.php');
+        }
     }
 
     public function prepend(ContainerBuilder $container): void
