@@ -110,7 +110,7 @@ Available placeholders: `{name}`, `{description}`, `{channel}` and any property 
 
 ## Structured data
 
-Sylius has no brand or GTIN field: point the plugin to the product attributes holding them. The return policy and the flat shipping rate are printed on every offer (Google Merchant listings) when configured.
+Sylius has no brand or GTIN field: point the plugin to the product attributes holding them. The return policy and the flat shipping rate are printed on every offer (Google Merchant listings) when configured. Accepted reviews are printed by default (5 at most, `reviews_limit: 0` disables them). The shipping rate is a single flat rate, it is not computed from the Sylius shipping methods.
 
 ```yaml
 akawaka_sylius_seo:
