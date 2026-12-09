@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Form\Type;
+namespace AKAWAKA\SyliusSEOPlugin\Form\Type;
 
-use Akawaka\SyliusSEOPlugin\Enum\RedirectStatus;
+use AKAWAKA\SyliusSEOPlugin\Enum\RedirectStatus;
 use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;

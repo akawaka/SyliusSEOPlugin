@@ -26,7 +26,7 @@ composer run test-app-init
 
 ## Architecture
 
-Sylius 2 plugin (`Akawaka\SyliusSEOPlugin`) providing SEO metadata for the storefront. See `README.md` for the feature overview.
+Sylius 2 plugin (`AKAWAKA\SyliusSEOPlugin`) providing SEO metadata for the storefront. See `README.md` for the feature overview.
 
 - **Domain**: `src/Entity/SeoMetadata` (one row per subject type, subject id and locale, holding only overrides), `src/Repository`, migration in `src/Migrations`.
   Every entity (`SeoMetadata`, `ImageAlt`, `RobotsTxt`, `Redirect`, `ChannelSeoSettings`) is a Sylius resource (`config/app/resources.yaml`) with an interface: type on the interface, create through `akawaka_seo.factory.*`, query through `akawaka_seo.repository.*`, never `new Entity()` or `Entity::class` in the code. See `docs/multi-tenant.md`.
@@ -38,7 +38,7 @@ Sylius 2 plugin (`Akawaka\SyliusSEOPlugin`) providing SEO metadata for the store
 - **Redirections**: `Entity/Redirect` (Sylius resource `akawaka_seo.redirect`, grid in `config/app/grids.yaml`), `EventListener/NotFoundRedirectListener` (404 → redirect), `Doctrine/SlugChangeRedirectListener` (onFlush: 301 on slug change).
 - **Image alt texts**: `Entity/ImageAlt` (keyed by image path and locale), `Controller/ImageAltSaveController` (AJAX save used by the inline editor of the audit page, CSRF protected), `EventListener/ImageAltListener` rewrites the `alt` of storefront `<img>` tags whose src is an imagine URL of a known path.
 - **Audit**: `Audit/SeoAuditor` applies the `Enum/AuditRule` rules (each rule maps to an `Enum/AuditField` that the audit page edits inline through `Controller/SeoMetadataSaveController` → `SeoMetadataPersister::updateField()`, and image alts through `ImageAltSaveController`); `Controller/AuditController` renders `templates/admin/audit`.
-- **CMS integration (optional)**: `config/cms.php` is loaded by the extension only when the `AkawakaSyliusCMSPlugin` bundle is registered; `Integration/Cms/CmsPages` reads the CMS pages by class name (no `use` of CMS classes, the CMS owns their SEO fields) and feeds the sitemap, audit, subject provider, JSON-LD and slug-change redirects through nullable services. Never add a hard dependency on the CMS plugin. `CmsIntegrationTest` is skipped when it is absent; to run it, temporarily `composer require --dev akawaka/sylius-cms-plugin` through a path repository.
+- **CMS integration (optional)**: `config/cms.php` is loaded by the extension only when the `AKAWAKASyliusCMSPlugin` bundle is registered; `Integration/Cms/CmsPages` reads the CMS pages by class name (no `use` of CMS classes, the CMS owns their SEO fields) and feeds the sitemap, audit, subject provider, JSON-LD and slug-change redirects through nullable services. Never add a hard dependency on the CMS plugin. `CmsIntegrationTest` is skipped when it is absent; to run it, temporarily `composer require --dev akawaka/sylius-cms-plugin` through a path repository.
 - **Search integration (optional)**: `config/opensearch.php` is loaded by the extension only when the `AKAWAKASyliusOpenSearchPlugin` bundle is registered; `Integration/OpenSearch/SearchPage` only knows its route name and `q` parameter (no `use` of its classes) and feeds `JsonLdBuilder::buildSite()` (home page `WebSite` + `SearchAction`) through a nullable service. Never add a hard dependency on the OpenSearch plugin.
 - **Config**: `src/DependencyInjection` (alias `akawaka_sylius_seo`), `config/services.php`, `config/config.yaml`.
 - **Test application**: `tests/TestApplication` (built on `sylius/test-application`).

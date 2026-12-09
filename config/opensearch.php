@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Akawaka\SyliusSEOPlugin\Integration\OpenSearch\SearchPage;
+use AKAWAKA\SyliusSEOPlugin\Integration\OpenSearch\SearchPage;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;

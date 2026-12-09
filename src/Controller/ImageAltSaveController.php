@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Controller;
+namespace AKAWAKA\SyliusSEOPlugin\Controller;
 
-use Akawaka\SyliusSEOPlugin\Entity\ImageAltInterface;
-use Akawaka\SyliusSEOPlugin\Repository\ImageAltRepository;
+use AKAWAKA\SyliusSEOPlugin\Entity\ImageAltInterface;
+use AKAWAKA\SyliusSEOPlugin\Repository\ImageAltRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Sylius\Component\Core\Model\ProductImageInterface;
 use Sylius\Component\Core\Model\TaxonImageInterface;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Form\Type;
+namespace AKAWAKA\SyliusSEOPlugin\Form\Type;
 
-use Akawaka\SyliusSEOPlugin\Enum\ReturnFees;
+use AKAWAKA\SyliusSEOPlugin\Enum\ReturnFees;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CountryType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;

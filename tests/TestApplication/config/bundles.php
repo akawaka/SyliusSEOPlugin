@@ -1,12 +1,12 @@
 <?php
 
 $bundles = [
-    Akawaka\SyliusSEOPlugin\AkawakaSyliusSEOPlugin::class => ['all' => true],
+    AKAWAKA\SyliusSEOPlugin\AKAWAKASyliusSEOPlugin::class => ['all' => true],
 ];
 
 // Optional: the CMS plugin is only installed to test the integration (see CmsIntegrationTest).
-if (class_exists('Akawaka\SyliusCMSPlugin\AkawakaSyliusCMSPlugin')) {
-    $bundles['Akawaka\SyliusCMSPlugin\AkawakaSyliusCMSPlugin'] = ['all' => true];
+if (class_exists('AKAWAKA\SyliusCMSPlugin\AKAWAKASyliusCMSPlugin')) {
+    $bundles['AKAWAKA\SyliusCMSPlugin\AKAWAKASyliusCMSPlugin'] = ['all' => true];
 }
 
 return $bundles;

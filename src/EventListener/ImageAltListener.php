@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\EventListener;
+namespace AKAWAKA\SyliusSEOPlugin\EventListener;
 
-use Akawaka\SyliusSEOPlugin\Repository\ImageAltRepository;
+use AKAWAKA\SyliusSEOPlugin\Repository\ImageAltRepository;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 
 /**

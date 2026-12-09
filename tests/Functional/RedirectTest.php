@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Functional;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Functional;
 
-use Akawaka\SyliusSEOPlugin\Entity\Redirect;
-use Akawaka\SyliusSEOPlugin\Enum\RedirectStatus;
+use AKAWAKA\SyliusSEOPlugin\Entity\Redirect;
+use AKAWAKA\SyliusSEOPlugin\Enum\RedirectStatus;
 
 final class RedirectTest extends FunctionalTestCase
 {

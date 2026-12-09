@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Unit\EventListener;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Unit\EventListener;
 
-use Akawaka\SyliusSEOPlugin\Entity\Redirect;
-use Akawaka\SyliusSEOPlugin\Enum\RedirectStatus;
-use Akawaka\SyliusSEOPlugin\EventListener\NotFoundRedirectListener;
-use Akawaka\SyliusSEOPlugin\Repository\RedirectRepository;
+use AKAWAKA\SyliusSEOPlugin\Entity\Redirect;
+use AKAWAKA\SyliusSEOPlugin\Enum\RedirectStatus;
+use AKAWAKA\SyliusSEOPlugin\EventListener\NotFoundRedirectListener;
+use AKAWAKA\SyliusSEOPlugin\Repository\RedirectRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\RedirectResponse;

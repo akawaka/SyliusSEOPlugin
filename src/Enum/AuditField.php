@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Enum;
+namespace AKAWAKA\SyliusSEOPlugin\Enum;
 
 /** Stored SEO override that can be fixed from the audit page. */
 enum AuditField: string

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Resolver;
+namespace AKAWAKA\SyliusSEOPlugin\Resolver;
 
-use Akawaka\SyliusSEOPlugin\Integration\Cms\CmsPages;
+use AKAWAKA\SyliusSEOPlugin\Integration\Cms\CmsPages;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Repository\ProductRepositoryInterface;

@@ -1,7 +1,7 @@
 imports:
-    - { resource: "@AkawakaSyliusSEOPlugin/config/config.yaml" }
+    - { resource: "@AKAWAKASyliusSEOPlugin/config/config.yaml" }
     # Only present when the CMS plugin is installed (integration tests).
-    - { resource: "@AkawakaSyliusCMSPlugin/config/config.yaml", ignore_errors: true }
+    - { resource: "@AKAWAKASyliusCMSPlugin/config/config.yaml", ignore_errors: true }
 
 twig:
     paths:
@@ -17,4 +17,4 @@ doctrine:
                         is_bundle: false
                         type: attribute
                         dir: '%kernel.project_dir%/../../../tests/TestApplication/src/Entity'
-                        prefix: Tests\Akawaka\SyliusSEOPlugin
+                        prefix: Tests\AKAWAKA\SyliusSEOPlugin

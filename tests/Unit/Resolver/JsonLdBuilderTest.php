@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Unit\Resolver;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Unit\Resolver;
 
-use Akawaka\SyliusSEOPlugin\Entity\ChannelSeoSettings;
-use Akawaka\SyliusSEOPlugin\Enum\ReturnFees;
-use Akawaka\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
-use Akawaka\SyliusSEOPlugin\Repository\ChannelSeoSettingsRepository;
-use Akawaka\SyliusSEOPlugin\Resolver\JsonLdBuilder;
-use Akawaka\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
+use AKAWAKA\SyliusSEOPlugin\Entity\ChannelSeoSettings;
+use AKAWAKA\SyliusSEOPlugin\Enum\ReturnFees;
+use AKAWAKA\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
+use AKAWAKA\SyliusSEOPlugin\Repository\ChannelSeoSettingsRepository;
+use AKAWAKA\SyliusSEOPlugin\Resolver\JsonLdBuilder;
+use AKAWAKA\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;

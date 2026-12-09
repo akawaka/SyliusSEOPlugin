@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Robots;
+namespace AKAWAKA\SyliusSEOPlugin\Robots;
 
-use Akawaka\SyliusSEOPlugin\Entity\RobotsTxtInterface;
-use Akawaka\SyliusSEOPlugin\Repository\RobotsTxtRepository;
+use AKAWAKA\SyliusSEOPlugin\Entity\RobotsTxtInterface;
+use AKAWAKA\SyliusSEOPlugin\Repository\RobotsTxtRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Resource\Factory\FactoryInterface;

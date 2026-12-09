@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Unit\Resolver;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Unit\Resolver;
 
-use Akawaka\SyliusSEOPlugin\Resolver\OgImageResolver;
+use AKAWAKA\SyliusSEOPlugin\Resolver\OgImageResolver;
 use Doctrine\Common\Collections\ArrayCollection;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
 use PHPUnit\Framework\TestCase;

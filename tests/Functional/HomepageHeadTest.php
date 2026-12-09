@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Functional;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Functional;
 
 final class HomepageHeadTest extends FunctionalTestCase
 {

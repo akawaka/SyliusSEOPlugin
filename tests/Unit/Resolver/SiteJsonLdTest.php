@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Unit\Resolver;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Unit\Resolver;
 
-use Akawaka\SyliusSEOPlugin\Entity\ChannelSeoSettings;
-use Akawaka\SyliusSEOPlugin\Integration\OpenSearch\SearchPage;
-use Akawaka\SyliusSEOPlugin\Repository\ChannelSeoSettingsRepository;
-use Akawaka\SyliusSEOPlugin\Resolver\JsonLdBuilder;
-use Akawaka\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
+use AKAWAKA\SyliusSEOPlugin\Entity\ChannelSeoSettings;
+use AKAWAKA\SyliusSEOPlugin\Integration\OpenSearch\SearchPage;
+use AKAWAKA\SyliusSEOPlugin\Repository\ChannelSeoSettingsRepository;
+use AKAWAKA\SyliusSEOPlugin\Resolver\JsonLdBuilder;
+use AKAWAKA\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Channel\Context\ChannelContextInterface;

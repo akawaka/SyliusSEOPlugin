@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\DependencyInjection;
+namespace AKAWAKA\SyliusSEOPlugin\DependencyInjection;
 
 use Sylius\Bundle\CoreBundle\DependencyInjection\PrependDoctrineMigrationsTrait;
 use Symfony\Component\Config\FileLocator;
@@ -11,7 +11,7 @@ use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 
-final class AkawakaSyliusSEOExtension extends Extension implements PrependExtensionInterface
+final class AKAWAKASyliusSEOExtension extends Extension implements PrependExtensionInterface
 {
     use PrependDoctrineMigrationsTrait;
 
@@ -29,7 +29,7 @@ final class AkawakaSyliusSEOExtension extends Extension implements PrependExtens
 
         // Optional integration: the SEO plugin never requires the CMS plugin.
         $bundles = $container->hasParameter('kernel.bundles') ? $container->getParameter('kernel.bundles') : [];
-        if (is_array($bundles) && isset($bundles['AkawakaSyliusCMSPlugin'])) {
+        if (is_array($bundles) && isset($bundles['AKAWAKASyliusCMSPlugin'])) {
             $loader->load('cms.php');
         }
 
@@ -46,40 +46,40 @@ final class AkawakaSyliusSEOExtension extends Extension implements PrependExtens
         $container->prependExtensionConfig('doctrine', [
             'orm' => [
                 'mappings' => [
-                    'AkawakaSyliusSEOPlugin' => [
+                    'AKAWAKASyliusSEOPlugin' => [
                         'type' => 'attribute',
                         'is_bundle' => false,
                         'dir' => __DIR__ . '/../Entity',
-                        'prefix' => 'Akawaka\SyliusSEOPlugin\Entity',
-                        'alias' => 'AkawakaSyliusSEOPlugin',
+                        'prefix' => 'AKAWAKA\SyliusSEOPlugin\Entity',
+                        'alias' => 'AKAWAKASyliusSEOPlugin',
                     ],
                 ],
             ],
         ]);
 
         $hooks = ['sylius_shop.base.head' => [
-            'akawaka_seo' => ['template' => '@AkawakaSyliusSEOPlugin/shop/head.html.twig', 'priority' => -10],
+            'akawaka_seo' => ['template' => '@AKAWAKASyliusSEOPlugin/shop/head.html.twig', 'priority' => -10],
         ]];
 
         foreach (['create', 'update'] as $action) {
             $hooks[sprintf('sylius_admin.channel.%s.content.form.sections', $action)] = [
-                'akawaka_seo' => ['template' => '@AkawakaSyliusSEOPlugin/admin/channel_section.html.twig', 'priority' => -100],
+                'akawaka_seo' => ['template' => '@AKAWAKASyliusSEOPlugin/admin/channel_section.html.twig', 'priority' => -100],
             ];
             $hooks[sprintf('sylius_admin.product.%s.content.form.side_navigation', $action)] = [
-                'akawaka_seo' => ['template' => '@AkawakaSyliusSEOPlugin/admin/product_navigation.html.twig', 'priority' => -100],
+                'akawaka_seo' => ['template' => '@AKAWAKASyliusSEOPlugin/admin/product_navigation.html.twig', 'priority' => -100],
             ];
             $hooks[sprintf('sylius_admin.product.%s.content.form.sections', $action)] = [
-                'akawaka_seo' => ['template' => '@AkawakaSyliusSEOPlugin/admin/product_section.html.twig', 'priority' => -100],
+                'akawaka_seo' => ['template' => '@AKAWAKASyliusSEOPlugin/admin/product_section.html.twig', 'priority' => -100],
             ];
             $hooks[sprintf('sylius_admin.taxon.%s.content.sections.form', $action)] = [
-                'akawaka_seo' => ['template' => '@AkawakaSyliusSEOPlugin/admin/taxon_section.html.twig', 'priority' => -100],
+                'akawaka_seo' => ['template' => '@AKAWAKASyliusSEOPlugin/admin/taxon_section.html.twig', 'priority' => -100],
             ];
         }
 
         $hooks['akawaka_seo.audit.index.content'] = [
-            'header' => ['template' => '@AkawakaSyliusSEOPlugin/admin/page_header.html.twig', 'priority' => 200],
+            'header' => ['template' => '@AKAWAKASyliusSEOPlugin/admin/page_header.html.twig', 'priority' => 200],
             'grid' => ['enabled' => false],
-            'report' => ['template' => '@AkawakaSyliusSEOPlugin/admin/audit/report.html.twig', 'priority' => 100],
+            'report' => ['template' => '@AKAWAKASyliusSEOPlugin/admin/audit/report.html.twig', 'priority' => 100],
         ];
 
         $container->prependExtensionConfig('sylius_twig_hooks', ['hooks' => $hooks]);
@@ -92,12 +92,12 @@ final class AkawakaSyliusSEOExtension extends Extension implements PrependExtens
 
     protected function getMigrationsNamespace(): string
     {
-        return 'Akawaka\\SyliusSEOPlugin\\Migrations';
+        return 'AKAWAKA\\SyliusSEOPlugin\\Migrations';
     }
 
     protected function getMigrationsDirectory(): string
     {
-        return '@AkawakaSyliusSEOPlugin/src/Migrations';
+        return '@AKAWAKASyliusSEOPlugin/src/Migrations';
     }
 
     /** @return list<string> */

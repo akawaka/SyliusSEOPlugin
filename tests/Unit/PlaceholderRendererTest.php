@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Unit;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Unit;
 
-use Akawaka\SyliusSEOPlugin\Resolver\PlaceholderRenderer;
+use AKAWAKA\SyliusSEOPlugin\Resolver\PlaceholderRenderer;
 use PHPUnit\Framework\TestCase;
 
 final class PlaceholderRendererTest extends TestCase

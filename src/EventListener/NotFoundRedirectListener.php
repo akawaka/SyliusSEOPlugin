@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\EventListener;
+namespace AKAWAKA\SyliusSEOPlugin\EventListener;
 
-use Akawaka\SyliusSEOPlugin\Repository\RedirectRepository;
+use AKAWAKA\SyliusSEOPlugin\Repository\RedirectRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;

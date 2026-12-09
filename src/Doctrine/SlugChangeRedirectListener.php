@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Doctrine;
+namespace AKAWAKA\SyliusSEOPlugin\Doctrine;
 
-use Akawaka\SyliusSEOPlugin\Entity\RedirectInterface;
-use Akawaka\SyliusSEOPlugin\Integration\Cms\CmsPages;
-use Akawaka\SyliusSEOPlugin\Repository\RedirectRepository;
+use AKAWAKA\SyliusSEOPlugin\Entity\RedirectInterface;
+use AKAWAKA\SyliusSEOPlugin\Integration\Cms\CmsPages;
+use AKAWAKA\SyliusSEOPlugin\Repository\RedirectRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Event\OnFlushEventArgs;
 use Sylius\Component\Product\Model\ProductTranslationInterface;

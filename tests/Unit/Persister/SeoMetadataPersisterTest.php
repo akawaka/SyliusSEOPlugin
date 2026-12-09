@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Unit\Persister;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Unit\Persister;
 
-use Akawaka\SyliusSEOPlugin\Entity\SeoMetadata;
-use Akawaka\SyliusSEOPlugin\Enum\AuditField;
-use Akawaka\SyliusSEOPlugin\Persister\SeoMetadataPersister;
-use Akawaka\SyliusSEOPlugin\Repository\SeoMetadataRepository;
-use Akawaka\SyliusSEOPlugin\Resolver\SubjectTypeResolver;
+use AKAWAKA\SyliusSEOPlugin\Entity\SeoMetadata;
+use AKAWAKA\SyliusSEOPlugin\Enum\AuditField;
+use AKAWAKA\SyliusSEOPlugin\Persister\SeoMetadataPersister;
+use AKAWAKA\SyliusSEOPlugin\Repository\SeoMetadataRepository;
+use AKAWAKA\SyliusSEOPlugin\Resolver\SubjectTypeResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\ProductInterface;

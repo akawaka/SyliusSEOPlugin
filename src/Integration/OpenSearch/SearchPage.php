@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Integration\OpenSearch;
+namespace AKAWAKA\SyliusSEOPlugin\Integration\OpenSearch;
 
 use Sylius\Component\Locale\Context\LocaleContextInterface;
 use Symfony\Component\Routing\Exception\ExceptionInterface;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\EventListener;
+namespace AKAWAKA\SyliusSEOPlugin\EventListener;
 
-use Akawaka\SyliusSEOPlugin\Persister\SeoMetadataPersister;
+use AKAWAKA\SyliusSEOPlugin\Persister\SeoMetadataPersister;
 use Symfony\Component\EventDispatcher\GenericEvent;
 
 /** Drops the SEO rows of a product / taxon once it has been deleted. */

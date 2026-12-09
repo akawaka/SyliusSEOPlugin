@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Audit;
+namespace AKAWAKA\SyliusSEOPlugin\Audit;
 
-use Akawaka\SyliusSEOPlugin\Enum\AuditField;
-use Akawaka\SyliusSEOPlugin\Enum\AuditRule;
-use Akawaka\SyliusSEOPlugin\Integration\Cms\CmsPages;
-use Akawaka\SyliusSEOPlugin\Repository\ImageAltRepository;
-use Akawaka\SyliusSEOPlugin\Repository\SeoMetadataRepository;
-use Akawaka\SyliusSEOPlugin\Resolver\SeoMetadataResolver;
+use AKAWAKA\SyliusSEOPlugin\Enum\AuditField;
+use AKAWAKA\SyliusSEOPlugin\Enum\AuditRule;
+use AKAWAKA\SyliusSEOPlugin\Integration\Cms\CmsPages;
+use AKAWAKA\SyliusSEOPlugin\Repository\ImageAltRepository;
+use AKAWAKA\SyliusSEOPlugin\Repository\SeoMetadataRepository;
+use AKAWAKA\SyliusSEOPlugin\Resolver\SeoMetadataResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ImageInterface;

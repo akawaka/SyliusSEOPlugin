@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Entity;
+namespace AKAWAKA\SyliusSEOPlugin\Entity;
 
-use Akawaka\SyliusSEOPlugin\Enum\ReturnFees;
-use Akawaka\SyliusSEOPlugin\Repository\ChannelSeoSettingsRepository;
+use AKAWAKA\SyliusSEOPlugin\Enum\ReturnFees;
+use AKAWAKA\SyliusSEOPlugin\Repository\ChannelSeoSettingsRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 /** Merchant SEO settings of one channel (return policy, shipping rates); no row means nothing is configured. */

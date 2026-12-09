@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Repository;
+namespace AKAWAKA\SyliusSEOPlugin\Repository;
 
-use Akawaka\SyliusSEOPlugin\Entity\SeoMetadataInterface;
+use AKAWAKA\SyliusSEOPlugin\Entity\SeoMetadataInterface;
 use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
 
 class SeoMetadataRepository extends EntityRepository

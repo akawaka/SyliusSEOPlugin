@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Entity;
+namespace AKAWAKA\SyliusSEOPlugin\Entity;
 
-use Akawaka\SyliusSEOPlugin\Enum\RedirectStatus;
+use AKAWAKA\SyliusSEOPlugin\Enum\RedirectStatus;
 use Sylius\Resource\Model\ResourceInterface;
 
 interface RedirectInterface extends ResourceInterface

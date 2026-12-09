@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Integration\Cms;
+namespace AKAWAKA\SyliusSEOPlugin\Integration\Cms;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
@@ -18,9 +18,9 @@ use Sylius\Resource\Model\TranslationInterface;
  */
 final class CmsPages
 {
-    public const PAGE_INTERFACE = 'Akawaka\SyliusCMSPlugin\Entity\PageInterface';
+    public const PAGE_INTERFACE = 'AKAWAKA\SyliusCMSPlugin\Entity\PageInterface';
 
-    public const PAGE_TRANSLATION_INTERFACE = 'Akawaka\SyliusCMSPlugin\Entity\PageTranslationInterface';
+    public const PAGE_TRANSLATION_INTERFACE = 'AKAWAKA\SyliusCMSPlugin\Entity\PageTranslationInterface';
 
     public const SHOW_ROUTE = 'akawaka_cms_shop_page_show';
 

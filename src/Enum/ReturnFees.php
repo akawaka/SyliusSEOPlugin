@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Enum;
+namespace AKAWAKA\SyliusSEOPlugin\Enum;
 
 /** Who pays the return shipping, mapped to the schema.org `returnFees` of a MerchantReturnPolicy. */
 enum ReturnFees: string

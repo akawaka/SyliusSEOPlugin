@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Unit\Audit;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Unit\Audit;
 
-use Akawaka\SyliusSEOPlugin\Enum\AuditField;
-use Akawaka\SyliusSEOPlugin\Enum\AuditRule;
-use Akawaka\SyliusSEOPlugin\Enum\AuditSeverity;
+use AKAWAKA\SyliusSEOPlugin\Enum\AuditField;
+use AKAWAKA\SyliusSEOPlugin\Enum\AuditRule;
+use AKAWAKA\SyliusSEOPlugin\Enum\AuditSeverity;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

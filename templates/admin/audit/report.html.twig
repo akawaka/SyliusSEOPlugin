@@ -93,8 +93,8 @@
                                                     </label>
                                                 {% else %}
                                                     {% set isTitle = field.value == 'metaTitle' %}
-                                                    {% set min = isTitle ? constant('Akawaka\\SyliusSEOPlugin\\Enum\\AuditRule::TITLE_MIN') : constant('Akawaka\\SyliusSEOPlugin\\Enum\\AuditRule::DESCRIPTION_MIN') %}
-                                                    {% set max = isTitle ? constant('Akawaka\\SyliusSEOPlugin\\Enum\\AuditRule::TITLE_MAX') : constant('Akawaka\\SyliusSEOPlugin\\Enum\\AuditRule::DESCRIPTION_MAX') %}
+                                                    {% set min = isTitle ? constant('AKAWAKA\\SyliusSEOPlugin\\Enum\\AuditRule::TITLE_MIN') : constant('AKAWAKA\\SyliusSEOPlugin\\Enum\\AuditRule::DESCRIPTION_MIN') %}
+                                                    {% set max = isTitle ? constant('AKAWAKA\\SyliusSEOPlugin\\Enum\\AuditRule::TITLE_MAX') : constant('AKAWAKA\\SyliusSEOPlugin\\Enum\\AuditRule::DESCRIPTION_MAX') %}
                                                     {% set attributes %}data-audit-input data-initial="{{ issue.value }}" data-value-key="value" data-min="{{ min }}" data-max="{{ max }}" data-save-url="{{ path('akawaka_seo_admin_audit_metadata') }}" data-params="{{ params }}" aria-label="{{ field.label|trans }}" placeholder="{{ field.label|trans }}"{% endset %}
                                                     {% if isTitle %}
                                                         <input type="text" maxlength="255" class="form-control" value="{{ issue.value }}" {{ attributes }}>

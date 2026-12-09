@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Functional;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Functional;
 
-use Akawaka\SyliusSEOPlugin\Entity\RobotsTxt;
+use AKAWAKA\SyliusSEOPlugin\Entity\RobotsTxt;
 
 final class RobotsTxtTest extends FunctionalTestCase
 {

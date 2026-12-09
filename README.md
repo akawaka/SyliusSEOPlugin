@@ -69,23 +69,23 @@ Register the bundle and import the configuration:
 // config/bundles.php
 return [
     // ...
-    Akawaka\SyliusSEOPlugin\AkawakaSyliusSEOPlugin::class => ['all' => true],
+    AKAWAKA\SyliusSEOPlugin\AKAWAKASyliusSEOPlugin::class => ['all' => true],
 ];
 ```
 
 ```yaml
 # config/packages/akawaka_seo.yaml
 imports:
-    - { resource: '@AkawakaSyliusSEOPlugin/config/config.yaml' }
+    - { resource: '@AKAWAKASyliusSEOPlugin/config/config.yaml' }
 ```
 
 ```yaml
 # config/routes/akawaka_seo.yaml
 akawaka_seo_admin:
-    resource: '@AkawakaSyliusSEOPlugin/config/routes/admin.yaml'
+    resource: '@AKAWAKASyliusSEOPlugin/config/routes/admin.yaml'
 
 akawaka_seo_shop:
-    resource: '@AkawakaSyliusSEOPlugin/config/routes/shop.yaml'
+    resource: '@AKAWAKASyliusSEOPlugin/config/routes/shop.yaml'
 ```
 
 ## Configuration
@@ -151,7 +151,7 @@ If the [Akawaka Sylius OpenSearch plugin](https://github.com/akawaka/sylius-open
 The tags are rendered by `templates/shop/head.html.twig`. Override it in your application:
 
 ```
-templates/bundles/AkawakaSyliusSEOPlugin/shop/head.html.twig
+templates/bundles/AKAWAKASyliusSEOPlugin/shop/head.html.twig
 ```
 
 ## Development

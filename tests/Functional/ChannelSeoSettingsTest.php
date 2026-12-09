@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Functional;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Functional;
 
-use Akawaka\SyliusSEOPlugin\Entity\ChannelSeoSettings;
-use Akawaka\SyliusSEOPlugin\Enum\ReturnFees;
+use AKAWAKA\SyliusSEOPlugin\Entity\ChannelSeoSettings;
+use AKAWAKA\SyliusSEOPlugin\Enum\ReturnFees;
 
 final class ChannelSeoSettingsTest extends FunctionalTestCase
 {

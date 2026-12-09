@@ -2,13 +2,13 @@ akawaka_seo_sitemap_index:
     path: /sitemap.xml
     methods: [GET]
     defaults:
-        _controller: Akawaka\SyliusSEOPlugin\Controller\SitemapController::indexAction
+        _controller: AKAWAKA\SyliusSEOPlugin\Controller\SitemapController::indexAction
 
 akawaka_seo_sitemap_section:
     path: /sitemap-{type}-{page}.xml
     methods: [GET]
     defaults:
-        _controller: Akawaka\SyliusSEOPlugin\Controller\SitemapController::sectionAction
+        _controller: AKAWAKA\SyliusSEOPlugin\Controller\SitemapController::sectionAction
     requirements:
         type: product|taxon|page
         page: '\d+'
@@ -17,4 +17,4 @@ akawaka_seo_robots_txt:
     path: /robots.txt
     methods: [GET]
     defaults:
-        _controller: Akawaka\SyliusSEOPlugin\Controller\RobotsTxtController
+        _controller: AKAWAKA\SyliusSEOPlugin\Controller\RobotsTxtController

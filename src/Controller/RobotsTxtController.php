@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Controller;
+namespace AKAWAKA\SyliusSEOPlugin\Controller;
 
-use Akawaka\SyliusSEOPlugin\Robots\RobotsTxtManager;
+use AKAWAKA\SyliusSEOPlugin\Robots\RobotsTxtManager;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;

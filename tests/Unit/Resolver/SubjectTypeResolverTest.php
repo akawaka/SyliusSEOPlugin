@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Unit\Resolver;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Unit\Resolver;
 
-use Akawaka\SyliusSEOPlugin\Resolver\SubjectTypeResolver;
+use AKAWAKA\SyliusSEOPlugin\Resolver\SubjectTypeResolver;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\TaxonInterface;

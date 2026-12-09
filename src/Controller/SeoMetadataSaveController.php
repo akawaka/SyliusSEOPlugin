@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Controller;
+namespace AKAWAKA\SyliusSEOPlugin\Controller;
 
-use Akawaka\SyliusSEOPlugin\Enum\AuditField;
-use Akawaka\SyliusSEOPlugin\Persister\SeoMetadataPersister;
+use AKAWAKA\SyliusSEOPlugin\Enum\AuditField;
+use AKAWAKA\SyliusSEOPlugin\Persister\SeoMetadataPersister;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;

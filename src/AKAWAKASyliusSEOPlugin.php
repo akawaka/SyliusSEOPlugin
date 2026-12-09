@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin;
+namespace AKAWAKA\SyliusSEOPlugin;
 
 use Sylius\Bundle\CoreBundle\Application\SyliusPluginTrait;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
-final class AkawakaSyliusSEOPlugin extends Bundle
+final class AKAWAKASyliusSEOPlugin extends Bundle
 {
     use SyliusPluginTrait;
 

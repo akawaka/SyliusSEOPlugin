@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Controller;
+namespace AKAWAKA\SyliusSEOPlugin\Controller;
 
-use Akawaka\SyliusSEOPlugin\Audit\SeoAuditor;
-use Akawaka\SyliusSEOPlugin\Enum\AuditSeverity;
+use AKAWAKA\SyliusSEOPlugin\Audit\SeoAuditor;
+use AKAWAKA\SyliusSEOPlugin\Enum\AuditSeverity;
 use Pagerfanta\Adapter\ArrayAdapter;
 use Pagerfanta\Pagerfanta;
 use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
@@ -61,7 +61,7 @@ final class AuditController
         $paginator->setMaxPerPage(in_array($limit, self::LIMITS, true) ? $limit : self::LIMITS[0]);
         $paginator->setCurrentPage(min(max(1, $request->query->getInt('page', 1)), $paginator->getNbPages()));
 
-        return new Response($this->twig->render('@AkawakaSyliusSEOPlugin/admin/audit/index.html.twig', [
+        return new Response($this->twig->render('@AKAWAKASyliusSEOPlugin/admin/audit/index.html.twig', [
             'channels' => $channels,
             'channel' => $channel,
             'locales' => $locales,

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Entity;
+namespace AKAWAKA\SyliusSEOPlugin\Entity;
 
-use Akawaka\SyliusSEOPlugin\Enum\ReturnFees;
+use AKAWAKA\SyliusSEOPlugin\Enum\ReturnFees;
 use Sylius\Resource\Model\ResourceInterface;
 
 /**

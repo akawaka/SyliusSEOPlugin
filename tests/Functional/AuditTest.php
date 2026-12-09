@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Functional;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Functional;
 
-use Akawaka\SyliusSEOPlugin\Entity\SeoMetadata;
+use AKAWAKA\SyliusSEOPlugin\Entity\SeoMetadata;
 
 final class AuditTest extends FunctionalTestCase
 {

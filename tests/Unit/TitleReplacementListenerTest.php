@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Unit;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Unit;
 
-use Akawaka\SyliusSEOPlugin\EventListener\TitleReplacementListener;
-use Akawaka\SyliusSEOPlugin\Twig\SeoExtension;
+use AKAWAKA\SyliusSEOPlugin\EventListener\TitleReplacementListener;
+use AKAWAKA\SyliusSEOPlugin\Twig\SeoExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

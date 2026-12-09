@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Unit\Integration;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Unit\Integration;
 
-use Akawaka\SyliusSEOPlugin\Integration\OpenSearch\SearchPage;
+use AKAWAKA\SyliusSEOPlugin\Integration\OpenSearch\SearchPage;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
 use Symfony\Component\Routing\Exception\RouteNotFoundException;

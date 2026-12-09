@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Persister;
+namespace AKAWAKA\SyliusSEOPlugin\Persister;
 
-use Akawaka\SyliusSEOPlugin\Entity\SeoMetadataInterface;
-use Akawaka\SyliusSEOPlugin\Enum\AuditField;
-use Akawaka\SyliusSEOPlugin\Repository\SeoMetadataRepository;
-use Akawaka\SyliusSEOPlugin\Resolver\SubjectTypeResolver;
+use AKAWAKA\SyliusSEOPlugin\Entity\SeoMetadataInterface;
+use AKAWAKA\SyliusSEOPlugin\Enum\AuditField;
+use AKAWAKA\SyliusSEOPlugin\Repository\SeoMetadataRepository;
+use AKAWAKA\SyliusSEOPlugin\Resolver\SubjectTypeResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 

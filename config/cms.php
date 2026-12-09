@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Akawaka\SyliusSEOPlugin\Integration\Cms\CmsPages;
+use AKAWAKA\SyliusSEOPlugin\Integration\Cms\CmsPages;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;

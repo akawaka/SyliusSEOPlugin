@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Twig;
+namespace AKAWAKA\SyliusSEOPlugin\Twig;
 
-use Akawaka\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
-use Akawaka\SyliusSEOPlugin\Resolver\AlternateUrlGenerator;
-use Akawaka\SyliusSEOPlugin\Resolver\CurrentSubjectProvider;
-use Akawaka\SyliusSEOPlugin\Resolver\JsonLdBuilder;
-use Akawaka\SyliusSEOPlugin\Resolver\OgImageResolver;
-use Akawaka\SyliusSEOPlugin\Resolver\SeoMetadataResolver;
+use AKAWAKA\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
+use AKAWAKA\SyliusSEOPlugin\Resolver\AlternateUrlGenerator;
+use AKAWAKA\SyliusSEOPlugin\Resolver\CurrentSubjectProvider;
+use AKAWAKA\SyliusSEOPlugin\Resolver\JsonLdBuilder;
+use AKAWAKA\SyliusSEOPlugin\Resolver\OgImageResolver;
+use AKAWAKA\SyliusSEOPlugin\Resolver\SeoMetadataResolver;
 use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductInterface;

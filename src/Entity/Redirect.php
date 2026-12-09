@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Entity;
+namespace AKAWAKA\SyliusSEOPlugin\Entity;
 
-use Akawaka\SyliusSEOPlugin\Enum\RedirectStatus;
-use Akawaka\SyliusSEOPlugin\Repository\RedirectRepository;
+use AKAWAKA\SyliusSEOPlugin\Enum\RedirectStatus;
+use AKAWAKA\SyliusSEOPlugin\Repository\RedirectRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;

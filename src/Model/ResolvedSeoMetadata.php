@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Model;
+namespace AKAWAKA\SyliusSEOPlugin\Model;
 
 final class ResolvedSeoMetadata
 {

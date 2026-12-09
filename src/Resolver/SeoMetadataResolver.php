@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Resolver;
+namespace AKAWAKA\SyliusSEOPlugin\Resolver;
 
-use Akawaka\SyliusSEOPlugin\Entity\SeoMetadataInterface;
-use Akawaka\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
-use Akawaka\SyliusSEOPlugin\Repository\SeoMetadataRepository;
-use Akawaka\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
+use AKAWAKA\SyliusSEOPlugin\Entity\SeoMetadataInterface;
+use AKAWAKA\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
+use AKAWAKA\SyliusSEOPlugin\Repository\SeoMetadataRepository;
+use AKAWAKA\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductInterface;

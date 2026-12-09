@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Repository;
+namespace AKAWAKA\SyliusSEOPlugin\Repository;
 
-use Akawaka\SyliusSEOPlugin\Entity\ChannelSeoSettingsInterface;
+use AKAWAKA\SyliusSEOPlugin\Entity\ChannelSeoSettingsInterface;
 use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
 
 class ChannelSeoSettingsRepository extends EntityRepository

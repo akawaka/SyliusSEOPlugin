@@ -53,12 +53,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Akawaka\\SyliusSEOPlugin\\": "src/"
+            "AKAWAKA\\SyliusSEOPlugin\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Tests\\Akawaka\\SyliusSEOPlugin\\": [
+            "Tests\\AKAWAKA\\SyliusSEOPlugin\\": [
                 "tests/",
                 "tests/TestApplication/src/"
             ]

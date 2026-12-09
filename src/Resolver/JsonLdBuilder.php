@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Resolver;
+namespace AKAWAKA\SyliusSEOPlugin\Resolver;
 
-use Akawaka\SyliusSEOPlugin\Enum\ReturnFees;
-use Akawaka\SyliusSEOPlugin\Integration\Cms\CmsPages;
-use Akawaka\SyliusSEOPlugin\Integration\OpenSearch\SearchPage;
-use Akawaka\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
-use Akawaka\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
+use AKAWAKA\SyliusSEOPlugin\Enum\ReturnFees;
+use AKAWAKA\SyliusSEOPlugin\Integration\Cms\CmsPages;
+use AKAWAKA\SyliusSEOPlugin\Integration\OpenSearch\SearchPage;
+use AKAWAKA\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
+use AKAWAKA\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Calculator\ProductVariantPricesCalculatorInterface;
 use Sylius\Component\Core\Model\ChannelInterface;

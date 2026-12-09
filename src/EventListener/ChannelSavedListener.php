@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\EventListener;
+namespace AKAWAKA\SyliusSEOPlugin\EventListener;
 
-use Akawaka\SyliusSEOPlugin\Robots\RobotsTxtManager;
-use Akawaka\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
+use AKAWAKA\SyliusSEOPlugin\Robots\RobotsTxtManager;
+use AKAWAKA\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Symfony\Component\EventDispatcher\GenericEvent;
 

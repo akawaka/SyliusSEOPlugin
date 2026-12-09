@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Entity;
+namespace AKAWAKA\SyliusSEOPlugin\Entity;
 
-use Akawaka\SyliusSEOPlugin\Repository\RobotsTxtRepository;
+use AKAWAKA\SyliusSEOPlugin\Repository\RobotsTxtRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 /** Custom robots.txt content of one channel; no row means the default content is served. */

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Functional;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Functional;
 
-use Akawaka\SyliusSEOPlugin\Entity\ChannelSeoSettings;
-use Akawaka\SyliusSEOPlugin\Entity\ImageAlt;
-use Akawaka\SyliusSEOPlugin\Entity\RobotsTxt;
-use Akawaka\SyliusSEOPlugin\Entity\SeoMetadata;
+use AKAWAKA\SyliusSEOPlugin\Entity\ChannelSeoSettings;
+use AKAWAKA\SyliusSEOPlugin\Entity\ImageAlt;
+use AKAWAKA\SyliusSEOPlugin\Entity\RobotsTxt;
+use AKAWAKA\SyliusSEOPlugin\Entity\SeoMetadata;
 use Doctrine\ORM\EntityManagerInterface;
 use Sylius\Component\Core\Model\ProductInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Controller;
+namespace AKAWAKA\SyliusSEOPlugin\Controller;
 
-use Akawaka\SyliusSEOPlugin\Sitemap\SitemapGenerator;
+use AKAWAKA\SyliusSEOPlugin\Sitemap\SitemapGenerator;
 use Symfony\Component\HttpFoundation\Response;
 
 final class SitemapController

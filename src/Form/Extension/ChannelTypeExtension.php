@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Form\Extension;
+namespace AKAWAKA\SyliusSEOPlugin\Form\Extension;
 
-use Akawaka\SyliusSEOPlugin\Form\Type\ChannelSeoSettingsType;
-use Akawaka\SyliusSEOPlugin\Robots\RobotsTxtManager;
-use Akawaka\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
+use AKAWAKA\SyliusSEOPlugin\Form\Type\ChannelSeoSettingsType;
+use AKAWAKA\SyliusSEOPlugin\Robots\RobotsTxtManager;
+use AKAWAKA\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
 use Sylius\Bundle\ChannelBundle\Form\Type\ChannelType;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Symfony\Component\Form\AbstractTypeExtension;

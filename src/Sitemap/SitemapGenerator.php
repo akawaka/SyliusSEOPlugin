@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Sitemap;
+namespace AKAWAKA\SyliusSEOPlugin\Sitemap;
 
-use Akawaka\SyliusSEOPlugin\Integration\Cms\CmsPages;
-use Akawaka\SyliusSEOPlugin\Repository\SeoMetadataRepository;
-use Akawaka\SyliusSEOPlugin\Resolver\AlternateUrlGenerator;
+use AKAWAKA\SyliusSEOPlugin\Integration\Cms\CmsPages;
+use AKAWAKA\SyliusSEOPlugin\Repository\SeoMetadataRepository;
+use AKAWAKA\SyliusSEOPlugin\Resolver\AlternateUrlGenerator;
 use Doctrine\ORM\EntityManagerInterface;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
 use Sylius\Component\Channel\Context\ChannelContextInterface;

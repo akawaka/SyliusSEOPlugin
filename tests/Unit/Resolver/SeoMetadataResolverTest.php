@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Unit\Resolver;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Unit\Resolver;
 
-use Akawaka\SyliusSEOPlugin\Entity\SeoMetadata;
-use Akawaka\SyliusSEOPlugin\Repository\SeoMetadataRepository;
-use Akawaka\SyliusSEOPlugin\Resolver\AlternateUrlGenerator;
-use Akawaka\SyliusSEOPlugin\Resolver\OgImageResolver;
-use Akawaka\SyliusSEOPlugin\Resolver\PlaceholderRenderer;
-use Akawaka\SyliusSEOPlugin\Resolver\SeoMetadataResolver;
-use Akawaka\SyliusSEOPlugin\Resolver\SubjectTypeResolver;
+use AKAWAKA\SyliusSEOPlugin\Entity\SeoMetadata;
+use AKAWAKA\SyliusSEOPlugin\Repository\SeoMetadataRepository;
+use AKAWAKA\SyliusSEOPlugin\Resolver\AlternateUrlGenerator;
+use AKAWAKA\SyliusSEOPlugin\Resolver\OgImageResolver;
+use AKAWAKA\SyliusSEOPlugin\Resolver\PlaceholderRenderer;
+use AKAWAKA\SyliusSEOPlugin\Resolver\SeoMetadataResolver;
+use AKAWAKA\SyliusSEOPlugin\Resolver\SubjectTypeResolver;
 use Doctrine\Common\Collections\ArrayCollection;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
 use PHPUnit\Framework\TestCase;

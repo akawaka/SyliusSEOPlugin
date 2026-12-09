@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Settings;
+namespace AKAWAKA\SyliusSEOPlugin\Settings;
 
-use Akawaka\SyliusSEOPlugin\Entity\ChannelSeoSettingsInterface;
-use Akawaka\SyliusSEOPlugin\Enum\ReturnFees;
-use Akawaka\SyliusSEOPlugin\Repository\ChannelSeoSettingsRepository;
+use AKAWAKA\SyliusSEOPlugin\Entity\ChannelSeoSettingsInterface;
+use AKAWAKA\SyliusSEOPlugin\Enum\ReturnFees;
+use AKAWAKA\SyliusSEOPlugin\Repository\ChannelSeoSettingsRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Resource\Factory\FactoryInterface;

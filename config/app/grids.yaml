@@ -20,7 +20,7 @@ sylius_grid:
                     label: akawaka_seo.redirect.status.label
                     sortable: ~
                     options:
-                        template: '@AkawakaSyliusSEOPlugin/admin/redirect/grid_status.html.twig'
+                        template: '@AKAWAKASyliusSEOPlugin/admin/redirect/grid_status.html.twig'
                 hits:
                     type: string
                     label: akawaka_seo.redirect.hits

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Unit\DependencyInjection;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Unit\DependencyInjection;
 
-use Akawaka\SyliusSEOPlugin\DependencyInjection\Configuration;
+use AKAWAKA\SyliusSEOPlugin\DependencyInjection\Configuration;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Config\Definition\Processor;
 

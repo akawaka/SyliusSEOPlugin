@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Form\Extension;
+namespace AKAWAKA\SyliusSEOPlugin\Form\Extension;
 
-use Akawaka\SyliusSEOPlugin\Form\Type\SeoSubjectType;
-use Akawaka\SyliusSEOPlugin\Persister\SeoMetadataPersister;
-use Akawaka\SyliusSEOPlugin\Resolver\OgImageResolver;
+use AKAWAKA\SyliusSEOPlugin\Form\Type\SeoSubjectType;
+use AKAWAKA\SyliusSEOPlugin\Persister\SeoMetadataPersister;
+use AKAWAKA\SyliusSEOPlugin\Resolver\OgImageResolver;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Resolver;
+namespace AKAWAKA\SyliusSEOPlugin\Resolver;
 
 final class SubjectTypeResolver
 {

@@ -6,36 +6,36 @@ sylius_resource:
         akawaka_seo.redirect:
             driver: doctrine/orm
             classes:
-                model: Akawaka\SyliusSEOPlugin\Entity\Redirect
-                interface: Akawaka\SyliusSEOPlugin\Entity\RedirectInterface
+                model: AKAWAKA\SyliusSEOPlugin\Entity\Redirect
+                interface: AKAWAKA\SyliusSEOPlugin\Entity\RedirectInterface
                 factory: Sylius\Resource\Factory\Factory
-                repository: Akawaka\SyliusSEOPlugin\Repository\RedirectRepository
-                form: Akawaka\SyliusSEOPlugin\Form\Type\RedirectType
+                repository: AKAWAKA\SyliusSEOPlugin\Repository\RedirectRepository
+                form: AKAWAKA\SyliusSEOPlugin\Form\Type\RedirectType
         akawaka_seo.seo_metadata:
             driver: doctrine/orm
             classes:
-                model: Akawaka\SyliusSEOPlugin\Entity\SeoMetadata
-                interface: Akawaka\SyliusSEOPlugin\Entity\SeoMetadataInterface
+                model: AKAWAKA\SyliusSEOPlugin\Entity\SeoMetadata
+                interface: AKAWAKA\SyliusSEOPlugin\Entity\SeoMetadataInterface
                 factory: Sylius\Resource\Factory\Factory
-                repository: Akawaka\SyliusSEOPlugin\Repository\SeoMetadataRepository
+                repository: AKAWAKA\SyliusSEOPlugin\Repository\SeoMetadataRepository
         akawaka_seo.image_alt:
             driver: doctrine/orm
             classes:
-                model: Akawaka\SyliusSEOPlugin\Entity\ImageAlt
-                interface: Akawaka\SyliusSEOPlugin\Entity\ImageAltInterface
+                model: AKAWAKA\SyliusSEOPlugin\Entity\ImageAlt
+                interface: AKAWAKA\SyliusSEOPlugin\Entity\ImageAltInterface
                 factory: Sylius\Resource\Factory\Factory
-                repository: Akawaka\SyliusSEOPlugin\Repository\ImageAltRepository
+                repository: AKAWAKA\SyliusSEOPlugin\Repository\ImageAltRepository
         akawaka_seo.robots_txt:
             driver: doctrine/orm
             classes:
-                model: Akawaka\SyliusSEOPlugin\Entity\RobotsTxt
-                interface: Akawaka\SyliusSEOPlugin\Entity\RobotsTxtInterface
+                model: AKAWAKA\SyliusSEOPlugin\Entity\RobotsTxt
+                interface: AKAWAKA\SyliusSEOPlugin\Entity\RobotsTxtInterface
                 factory: Sylius\Resource\Factory\Factory
-                repository: Akawaka\SyliusSEOPlugin\Repository\RobotsTxtRepository
+                repository: AKAWAKA\SyliusSEOPlugin\Repository\RobotsTxtRepository
         akawaka_seo.channel_settings:
             driver: doctrine/orm
             classes:
-                model: Akawaka\SyliusSEOPlugin\Entity\ChannelSeoSettings
-                interface: Akawaka\SyliusSEOPlugin\Entity\ChannelSeoSettingsInterface
+                model: AKAWAKA\SyliusSEOPlugin\Entity\ChannelSeoSettings
+                interface: AKAWAKA\SyliusSEOPlugin\Entity\ChannelSeoSettingsInterface
                 factory: Sylius\Resource\Factory\Factory
-                repository: Akawaka\SyliusSEOPlugin\Repository\ChannelSeoSettingsRepository
+                repository: AKAWAKA\SyliusSEOPlugin\Repository\ChannelSeoSettingsRepository

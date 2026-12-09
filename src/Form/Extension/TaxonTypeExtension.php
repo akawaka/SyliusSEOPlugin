@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akawaka\SyliusSEOPlugin\Form\Extension;
+namespace AKAWAKA\SyliusSEOPlugin\Form\Extension;
 
 use Sylius\Bundle\TaxonomyBundle\Form\Type\TaxonType;
 

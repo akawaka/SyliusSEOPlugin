@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Unit\Robots;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Unit\Robots;
 
-use Akawaka\SyliusSEOPlugin\Entity\RobotsTxt;
-use Akawaka\SyliusSEOPlugin\Repository\RobotsTxtRepository;
-use Akawaka\SyliusSEOPlugin\Robots\RobotsTxtManager;
+use AKAWAKA\SyliusSEOPlugin\Entity\RobotsTxt;
+use AKAWAKA\SyliusSEOPlugin\Repository\RobotsTxtRepository;
+use AKAWAKA\SyliusSEOPlugin\Robots\RobotsTxtManager;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\ChannelInterface;

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Tests\Akawaka\SyliusSEOPlugin\Functional;
+namespace Tests\AKAWAKA\SyliusSEOPlugin\Functional;
 
-use Akawaka\SyliusSEOPlugin\Entity\Redirect;
-use Akawaka\SyliusSEOPlugin\Integration\Cms\CmsPages;
+use AKAWAKA\SyliusSEOPlugin\Entity\Redirect;
+use AKAWAKA\SyliusSEOPlugin\Integration\Cms\CmsPages;
 use Doctrine\ORM\EntityManagerInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 
 /** Runs only when the CMS plugin is installed next to the SEO plugin. */
 final class CmsIntegrationTest extends FunctionalTestCase
 {
-    private const PAGE = 'Akawaka\SyliusCMSPlugin\Entity\Page';
+    private const PAGE = 'AKAWAKA\SyliusCMSPlugin\Entity\Page';
 
     protected function setUp(): void
     {
@@ -86,7 +86,7 @@ final class CmsIntegrationTest extends FunctionalTestCase
     private function createPage(string $slug, string $status): object
     {
         $class = self::PAGE;
-        $enum = 'Akawaka\SyliusCMSPlugin\Enum\PageStatus';
+        $enum = 'AKAWAKA\SyliusCMSPlugin\Enum\PageStatus';
         $channel = static::getContainer()->get('sylius.repository.channel')->findOneBy([]);
         \assert($channel instanceof ChannelInterface);
 
