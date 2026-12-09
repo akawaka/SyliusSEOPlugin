@@ -53,6 +53,7 @@ return static function (ContainerConfigurator $container): void {
         service('sylius.context.locale'),
         service('request_stack'),
         '%akawaka_sylius_seo.description_max_length%',
+        service('translator')->nullOnInvalid(),
     ]);
 
     $services->set(CurrentSubjectProvider::class)->args([

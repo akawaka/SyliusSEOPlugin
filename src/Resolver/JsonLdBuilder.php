@@ -22,6 +22,8 @@ use Symfony\Component\Routing\RouterInterface;
 /** Builds the schema.org JSON-LD graph (Organization, BreadcrumbList, Product / Offer / AggregateRating). */
 final class JsonLdBuilder
 {
+    private const NEW_CONDITION = 'https://schema.org/NewCondition';
+
     public function __construct(
         private readonly ProductVariantPricesCalculatorInterface $priceCalculator,
         private readonly AvailabilityCheckerInterface $availabilityChecker,
@@ -181,6 +183,7 @@ final class JsonLdBuilder
                 'price' => $offers[0]['price'],
                 'priceCurrency' => $currency,
                 'availability' => $availability($offers[0]['inStock']),
+                'itemCondition' => self::NEW_CONDITION,
                 'url' => $url ?: null,
             ]);
         }
@@ -194,6 +197,7 @@ final class JsonLdBuilder
             'offerCount' => count($offers),
             'priceCurrency' => $currency,
             'availability' => $availability(in_array(true, array_column($offers, 'inStock'), true)),
+            'itemCondition' => self::NEW_CONDITION,
             'url' => $url ?: null,
         ]);
     }

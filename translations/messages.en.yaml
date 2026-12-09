@@ -36,6 +36,8 @@ akawaka_seo:
             label: Type
             permanent: 301 - Moved permanently
             temporary: 302 - Found (temporary)
+    listing:
+        page: "Page %page%"
     audit:
         no_issue: No SEO issue found.
         use_name: Use the name

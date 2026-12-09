@@ -18,9 +18,10 @@ With strong expertise in PHP and Symfony, Akawaka builds web solutions tailored 
 - **Meta title and description** per product and taxon, translated per locale, edited in an **SEO tab** of the admin forms with a search result (SERP) preview and character counters.
 - **Default templates** per subject type (`{name} | {channel}`), used whenever a field is empty; the description is stripped of HTML and truncated.
 - **Canonical URL** (current URL by default, overridable) and **robots** (`index`/`noindex`, `follow`/`nofollow`).
-- **`hreflang` alternates** for every locale enabled in the channel.
+- **`hreflang` alternates** for every locale enabled in the channel, plus `x-default` (the channel default locale).
+- **Category listings**: a paginated page (`?page=N`) is its own canonical with a « Page N » title suffix; any filtered or sorted listing (any other query parameter, whatever the search plugin) is `noindex,follow` and canonicalised to the bare category.
 - **Open Graph and Twitter cards**, with the first product image as default picture.
-- **JSON-LD** structured data: `Organization`, `BreadcrumbList`, `Product` with `Offer` / `AggregateOffer` and `AggregateRating`.
+- **JSON-LD** structured data: `Organization`, `BreadcrumbList`, `Product` with `Offer` / `AggregateOffer` (with `itemCondition`) and `AggregateRating`.
 - **XML sitemap** (`/sitemap.xml`): paginated product and taxon sections with `hreflang` alternates and images; `noindex` pages are left out.
 - **`robots.txt`** per channel (`/robots.txt`), editable in the channel form, with a default content and an automatic `Sitemap:` line.
 - **Redirections** 301/302 managed in **SEO → Redirections**, applied when a URL answers 404, with hit counters. A 301 is created automatically when the slug of a product or taxon changes (existing chains are collapsed).
