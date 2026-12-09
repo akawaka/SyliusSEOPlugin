@@ -21,7 +21,7 @@ With strong expertise in PHP and Symfony, Akawaka builds web solutions tailored 
 - **`hreflang` alternates** for every locale enabled in the channel, plus `x-default` (the channel default locale).
 - **Category listings**: a paginated page (`?page=N`) is its own canonical with a « Page N » title suffix; any filtered or sorted listing (any other query parameter, whatever the search plugin) is `noindex,follow` and canonicalised to the bare category.
 - **Open Graph and Twitter cards**, with the first product image as default picture.
-- **JSON-LD** structured data: `Organization`, `BreadcrumbList`, `Product` with `Offer` / `AggregateOffer` (with `itemCondition`) and `AggregateRating`; optional `brand`, `gtin`, `mpn`, `Review`, return policy and shipping details (see [Structured data](#structured-data)).
+- **JSON-LD** structured data: `Organization`, `BreadcrumbList`, `Product` with `Offer` / `AggregateOffer` (with `itemCondition`) and `AggregateRating`; optional `brand`, `gtin`, `mpn`, `Review`, and the return policy and shipping rates of each channel (see [Structured data](#structured-data)).
 - **XML sitemap** (`/sitemap.xml`): paginated product and taxon sections with `hreflang` alternates and images; `noindex` pages are left out.
 - **`robots.txt`** per channel (`/robots.txt`), editable in the channel form, with a default content and an automatic `Sitemap:` line.
 - **Redirections** 301/302 managed in **SEO → Redirections**, applied when a URL answers 404, with hit counters. A 301 is created automatically when the slug of a product or taxon changes (existing chains are collapsed).
@@ -110,7 +110,7 @@ Available placeholders: `{name}`, `{description}`, `{channel}` and any property 
 
 ## Structured data
 
-Sylius has no brand or GTIN field: point the plugin to the product attributes holding them. The return policy and the flat shipping rate are printed on every offer (Google Merchant listings) when configured. Accepted reviews are printed by default (5 at most, `reviews_limit: 0` disables them). The shipping rate is a single flat rate, it is not computed from the Sylius shipping methods.
+Sylius has no brand or GTIN field: point the plugin to the product attributes holding them. Accepted reviews are printed by default (5 at most, `reviews_limit: 0` disables them).
 
 ```yaml
 akawaka_sylius_seo:
@@ -118,10 +118,15 @@ akawaka_sylius_seo:
         brand_attribute: brand      # product attribute code
         gtin_attribute: ean
         mpn_attribute: ~
-        reviews_limit: 5            # accepted reviews printed as Review, 0 for none
-        return_policy: { days: 30, country: FR }                           # free returns; omit "days" to skip
-        shipping: { cost: 4.9, country: FR, min_days: 1, max_days: 3 }    # omit "cost" to skip
+        reviews_limit: 5
 ```
+
+The **return policy** and the **shipping rates** (Google Merchant listings) are edited by the administrators in **Configuration → Channels**, in the *Return policy and shipping* card of the channel form:
+
+- return window in days, countries where returns are accepted, and who pays the return shipping;
+- one line per shipping rate: destination country, cost (in the channel base currency) and delivery time in days. Add several lines for several carriers or countries; every line is printed as an `OfferShippingDetails` on the offers of the products of that channel.
+
+The rates are entered by hand: they are not computed from the Sylius shipping methods. A policy needs both a window and at least one country, otherwise it is not printed.
 
 ## CMS pages
 

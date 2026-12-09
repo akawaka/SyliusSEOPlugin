@@ -2,6 +2,7 @@ akawaka_seo:
     admin:
         title: SEO
         robots_txt: robots.txt
+        channel_settings: Retours et livraison
         serp_preview: Aperçu dans les résultats de recherche
         default_template: Template par défaut
     form:
@@ -36,6 +37,22 @@ akawaka_seo:
             label: Type
             permanent: 301 - Déplacée définitivement
             temporary: 302 - Trouvée (temporaire)
+    channel_settings:
+        return_days: Délai de retour (jours)
+        return_days_help: Affiché comme politique de retour sur les produits. Laisser vide pour ne pas la publier.
+        return_countries: Pays où les retours sont acceptés
+        return_fees:
+            label: Frais de retour
+            free: Retours gratuits
+            original_shipping: Le client paie les frais d'expédition initiaux
+        shipping:
+            label: Tarifs de livraison
+            help: Une ligne par pays de destination et par tarif (ajoutez plusieurs lignes pour plusieurs transporteurs ou zones). Affichés comme détails de livraison sur les produits.
+            add: Ajouter un tarif de livraison
+            country: Pays de destination
+            cost: Frais de livraison
+            min_days: Délai de livraison minimum (jours)
+            max_days: Délai de livraison maximum (jours)
     listing:
         page: "Page %page%"
     audit:

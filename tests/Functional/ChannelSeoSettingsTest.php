@@ -1,0 +1,59 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Akawaka\SyliusSEOPlugin\Functional;
+
+use Akawaka\SyliusSEOPlugin\Entity\ChannelSeoSettings;
+use Akawaka\SyliusSEOPlugin\Enum\ReturnFees;
+
+final class ChannelSeoSettingsTest extends FunctionalTestCase
+{
+    public function testReturnPolicyAndSeveralShippingRatesAreEditableFromTheChannelForm(): void
+    {
+        $this->logInAsAdministrator();
+        $channel = static::getContainer()->get('sylius.repository.channel')->findOneBy([]);
+        $crawler = $this->client->request('GET', '/admin/channels/' . $channel->getId() . '/edit');
+        self::assertResponseIsSuccessful();
+
+        $form = $crawler->filter('form[name="sylius_admin_channel"]')->form();
+        $values = $form->getPhpValues();
+        $values['sylius_admin_channel']['akawaka_seo_settings'] = [
+            'return_days' => '30',
+            'return_countries' => ['FR', 'BE'],
+            'return_fees' => ReturnFees::Free->value,
+            'shipping_rates' => [
+                ['country' => 'FR', 'cost' => '4.90', 'min_days' => '1', 'max_days' => '3'],
+                ['country' => 'BE', 'cost' => '9.90', 'min_days' => '', 'max_days' => ''],
+            ],
+        ];
+        $this->client->request($form->getMethod(), $form->getUri(), $values, $form->getPhpFiles());
+
+        $this->entityManager()->clear();
+        $rows = $this->entityManager()->getRepository(ChannelSeoSettings::class)->findAll();
+        self::assertCount(1, $rows);
+        self::assertSame(30, $rows[0]->getReturnDays());
+        self::assertSame(['FR', 'BE'], $rows[0]->getReturnCountries());
+        self::assertSame(
+            [['country' => 'FR', 'cost' => 490, 'min_days' => 1, 'max_days' => 3], ['country' => 'BE', 'cost' => 990, 'min_days' => null, 'max_days' => null]],
+            $rows[0]->getShippingRates(),
+        );
+    }
+
+    public function testInvertedDeliveryTimesAreRejected(): void
+    {
+        $this->logInAsAdministrator();
+        $channel = static::getContainer()->get('sylius.repository.channel')->findOneBy([]);
+        $crawler = $this->client->request('GET', '/admin/channels/' . $channel->getId() . '/edit');
+
+        $form = $crawler->filter('form[name="sylius_admin_channel"]')->form();
+        $values = $form->getPhpValues();
+        $values['sylius_admin_channel']['akawaka_seo_settings']['shipping_rates'] = [
+            ['country' => 'FR', 'cost' => '4.90', 'min_days' => '5', 'max_days' => '2'],
+        ];
+        $this->client->request($form->getMethod(), $form->getUri(), $values, $form->getPhpFiles());
+
+        $this->entityManager()->clear();
+        self::assertCount(0, $this->entityManager()->getRepository(ChannelSeoSettings::class)->findAll());
+    }
+}

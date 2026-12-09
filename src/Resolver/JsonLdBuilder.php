@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Akawaka\SyliusSEOPlugin\Resolver;
 
+use Akawaka\SyliusSEOPlugin\Enum\ReturnFees;
 use Akawaka\SyliusSEOPlugin\Integration\Cms\CmsPages;
 use Akawaka\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
+use Akawaka\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Calculator\ProductVariantPricesCalculatorInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
@@ -30,8 +32,9 @@ final class JsonLdBuilder
         private readonly RouterInterface $router,
         private readonly ChannelContextInterface $channelContext,
         private readonly LocaleContextInterface $localeContext,
-        /** @var array{brand_attribute?: ?string, gtin_attribute?: ?string, mpn_attribute?: ?string, reviews_limit?: int, return_policy?: array{days?: ?int, country?: ?string}, shipping?: array{cost?: ?float, country?: ?string, min_days?: ?int, max_days?: ?int}} */
-        private readonly array $options = [],
+        /** @var array{brand_attribute?: ?string, gtin_attribute?: ?string, mpn_attribute?: ?string, reviews_limit?: int} */
+        private readonly array $options,
+        private readonly ChannelSeoSettingsManager $settings,
     ) {
     }
 
@@ -207,35 +210,44 @@ final class JsonLdBuilder
     }
 
     /** @return array<string, mixed> */
-    private function merchantTerms(string $currency): array
+    private function merchantTerms(ChannelInterface $channel, string $currency): array
     {
+        $settings = $this->settings->get($channel->getCode());
+        if (null === $settings) {
+            return [];
+        }
+
         $terms = [];
 
-        $return = $this->options['return_policy'] ?? [];
-        if (isset($return['days'], $return['country'])) {
+        $countries = $settings->getReturnCountries();
+        if (null !== $settings->getReturnDays() && [] !== $countries) {
             $terms['hasMerchantReturnPolicy'] = [
                 '@type' => 'MerchantReturnPolicy',
-                'applicableCountry' => $return['country'],
+                'applicableCountry' => 1 === count($countries) ? $countries[0] : $countries,
                 'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
-                'merchantReturnDays' => $return['days'],
-                'returnFees' => 'https://schema.org/FreeReturn',
+                'merchantReturnDays' => $settings->getReturnDays(),
+                'returnFees' => ($settings->getReturnFees() ?? ReturnFees::Free)->schemaUrl(),
             ];
         }
 
-        $shipping = $this->options['shipping'] ?? [];
-        if (isset($shipping['cost'], $shipping['country'])) {
-            $details = [
+        $details = [];
+        foreach ($settings->getShippingRates() as $rate) {
+            $detail = [
                 '@type' => 'OfferShippingDetails',
-                'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => number_format($shipping['cost'], 2, '.', ''), 'currency' => $currency],
-                'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => $shipping['country']],
+                'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => $this->price($rate['cost']), 'currency' => $currency],
+                'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => $rate['country']],
             ];
-            if (isset($shipping['min_days'], $shipping['max_days'])) {
-                $details['deliveryTime'] = [
+            if (null !== $rate['min_days'] && null !== $rate['max_days']) {
+                $detail['deliveryTime'] = [
                     '@type' => 'ShippingDeliveryTime',
-                    'transitTime' => ['@type' => 'QuantitativeValue', 'minValue' => $shipping['min_days'], 'maxValue' => $shipping['max_days'], 'unitCode' => 'DAY'],
+                    'transitTime' => ['@type' => 'QuantitativeValue', 'minValue' => $rate['min_days'], 'maxValue' => $rate['max_days'], 'unitCode' => 'DAY'],
                 ];
             }
-            $terms['shippingDetails'] = $details;
+            $details[] = $detail;
+        }
+
+        if ([] !== $details) {
+            $terms['shippingDetails'] = 1 === count($details) ? $details[0] : $details;
         }
 
         return $terms;
@@ -272,7 +284,7 @@ final class JsonLdBuilder
                 'priceCurrency' => $currency,
                 'availability' => $availability($offers[0]['inStock']),
                 'itemCondition' => self::NEW_CONDITION,
-                ...$this->merchantTerms($currency),
+                ...$this->merchantTerms($channel, $currency),
                 'url' => $url ?: null,
             ]);
         }
@@ -287,7 +299,7 @@ final class JsonLdBuilder
             'priceCurrency' => $currency,
             'availability' => $availability(in_array(true, array_column($offers, 'inStock'), true)),
             'itemCondition' => self::NEW_CONDITION,
-            ...$this->merchantTerms($currency),
+            ...$this->merchantTerms($channel, $currency),
             'url' => $url ?: null,
         ]);
     }

@@ -8,3 +8,6 @@ akawaka_seo:
         target_url:
             format: La cible doit commencer par un slash ou par http(s)://.
             loop: La cible doit être différente de la source.
+    channel_settings:
+        country_required: Choisissez un pays de destination.
+        days_order: Le délai maximum ne peut pas être inférieur au minimum.
