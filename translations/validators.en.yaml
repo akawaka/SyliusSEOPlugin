@@ -11,3 +11,4 @@ akawaka_seo:
     channel_settings:
         country_required: Choose a destination country.
         days_order: The maximum delivery time must not be lower than the minimum.
+        same_as_url: '"{{ url }}" is not a valid http(s) URL.'

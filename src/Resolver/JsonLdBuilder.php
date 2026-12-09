@@ -54,7 +54,7 @@ final class JsonLdBuilder
         $website = [
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
-            'name' => $channel->getName(),
+            'name' => $this->siteName($channel),
             'url' => $this->url('sylius_shop_homepage'),
         ];
 
@@ -122,12 +122,34 @@ final class JsonLdBuilder
     /** @return array<string, mixed> */
     private function organization(ChannelInterface $channel): array
     {
+        $settings = $this->settings->get($channel->getCode());
+        $home = $this->url('sylius_shop_homepage');
+
         return array_filter([
             '@context' => 'https://schema.org',
             '@type' => 'Organization',
-            'name' => $channel->getName(),
-            'url' => $this->url('sylius_shop_homepage'),
+            'name' => $this->siteName($channel),
+            'url' => $home,
+            'logo' => $this->absoluteUrl($settings?->getLogoUrl(), $home),
+            'sameAs' => [] === ($settings?->getSameAs() ?? []) ? null : $settings?->getSameAs(),
         ]);
+    }
+
+    private function siteName(ChannelInterface $channel): ?string
+    {
+        return $this->settings->get($channel->getCode())?->getSiteName() ?? $channel->getName();
+    }
+
+    /** A path starting with a slash is completed with the scheme and host of the home page. */
+    private function absoluteUrl(?string $url, ?string $home): ?string
+    {
+        if (null === $url || !str_starts_with($url, '/') || str_starts_with($url, '//')) {
+            return $url;
+        }
+
+        $parts = parse_url((string) $home);
+
+        return isset($parts['scheme'], $parts['host']) ? $parts['scheme'] . '://' . $parts['host'] . (isset($parts['port']) ? ':' . $parts['port'] : '') . $url : null;
     }
 
     /**

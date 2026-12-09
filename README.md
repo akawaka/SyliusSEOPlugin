@@ -122,8 +122,10 @@ akawaka_sylius_seo:
         reviews_limit: 5
 ```
 
-The **return policy** and the **shipping rates** (Google Merchant listings) are edited by the administrators in **Configuration → Channels**, in the *Return policy and shipping* card of the channel form:
+The **organization** and, for Google Merchant listings, the **return policy** and the **shipping rates** are edited by the administrators in **Configuration → Channels**, in the *Organization, return policy and shipping* card of the channel form:
 
+- site name (defaults to the channel name, which the field shows as its placeholder), used by `Organization`, `WebSite` and `og:site_name`;
+- logo (absolute URL, or a path starting with a slash) and official profiles, one URL per line, printed as `logo` and `sameAs` in the `Organization`;
 - return window in days, countries where returns are accepted, and who pays the return shipping;
 - one line per shipping rate: destination country, cost (in the channel base currency) and delivery time in days. Add several lines for several carriers or countries; every line is printed as an `OfferShippingDetails` on the offers of the products of that channel.
 

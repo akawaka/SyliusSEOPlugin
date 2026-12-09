@@ -36,6 +36,22 @@ interface ChannelSeoSettingsInterface extends ResourceInterface
     /** @param list<ShippingRate> $shippingRates */
     public function setShippingRates(array $shippingRates): void;
 
+    /** Site name of the channel (Organization, WebSite, og:site_name); null means the channel name. */
+    public function getSiteName(): ?string;
+
+    public function setSiteName(?string $siteName): void;
+
+    /** Absolute URL, or a path starting with a slash, of the logo. */
+    public function getLogoUrl(): ?string;
+
+    public function setLogoUrl(?string $logoUrl): void;
+
+    /** @return list<string> URLs of the official profiles (schema.org sameAs) */
+    public function getSameAs(): array;
+
+    /** @param list<string> $sameAs */
+    public function setSameAs(array $sameAs): void;
+
     /** True when nothing is configured: the row is then useless. */
     public function isEmpty(): bool;
 }

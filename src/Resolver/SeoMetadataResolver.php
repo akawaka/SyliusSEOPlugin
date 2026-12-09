@@ -6,6 +6,7 @@ namespace Akawaka\SyliusSEOPlugin\Resolver;
 
 use Akawaka\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
 use Akawaka\SyliusSEOPlugin\Repository\SeoMetadataRepository;
+use Akawaka\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductInterface;
@@ -27,6 +28,7 @@ final class SeoMetadataResolver
         private readonly RequestStack $requestStack,
         private readonly int $descriptionMaxLength,
         private readonly ?TranslatorInterface $translator = null,
+        private readonly ?ChannelSeoSettingsManager $settings = null,
     ) {
     }
 
@@ -82,7 +84,7 @@ final class SeoMetadataResolver
             ogImage: $this->firstFilled($stored?->getOgImage()),
             ogType: $subject instanceof ProductInterface ? 'product' : 'website',
             ogLocale: $locale,
-            siteName: (string) $channel->getName(),
+            siteName: $this->settings?->get($channel->getCode())?->getSiteName() ?? (string) $channel->getName(),
             alternates: $this->alternates->generate($subject, $channel),
         );
     }
