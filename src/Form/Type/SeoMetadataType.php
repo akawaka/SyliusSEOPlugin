@@ -9,6 +9,8 @@ use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\Regex;
@@ -18,6 +20,13 @@ final class SeoMetadataType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        // Without a stored row the robots checkboxes must start ticked (index, follow are the defaults), otherwise saving the
+        // form untouched would store noindex,nofollow.
+        $builder->addEventListener(FormEvents::PRE_SET_DATA, static function (FormEvent $event): void {
+            $data = $event->getData();
+            $event->setData((is_array($data) ? $data : []) + ['robotsIndex' => true, 'robotsFollow' => true]);
+        });
+
         $builder
             ->add('metaTitle', TextType::class, [
                 'label' => 'akawaka_seo.form.meta_title',

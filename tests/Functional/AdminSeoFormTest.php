@@ -106,4 +106,35 @@ final class AdminSeoFormTest extends FunctionalTestCase
 
         self::assertSame(0, $this->entityManager()->getRepository(SeoMetadata::class)->count([]));
     }
+
+    public function testRobotsCheckboxesAreTickedByDefaultAndSavingUntouchedStoresNothing(): void
+    {
+        $this->logInAsAdministrator();
+        $productId = (int) $this->firstProduct()->getId();
+        $crawler = $this->client->request('GET', '/admin/products/' . $productId . '/edit');
+
+        self::assertCount(1, $crawler->filter('input[name$="[akawaka_seo][en_US][robotsIndex]"][checked]'));
+        self::assertCount(1, $crawler->filter('input[name$="[akawaka_seo][en_US][robotsFollow]"][checked]'));
+
+        $this->client->submit($crawler->filter('form[name="sylius_admin_product"]')->form());
+        self::assertResponseRedirects();
+
+        $this->entityManager()->clear();
+        self::assertCount(0, $this->entityManager()->getRepository(SeoMetadata::class)->findBy(['subjectId' => $productId]), 'The defaults are not stored.');
+    }
+
+    public function testAStoredLocaleDoesNotChangeTheDefaultsOfTheOthers(): void
+    {
+        $product = $this->firstProduct();
+        $productId = (int) $product->getId();
+        $metadata = $this->createSeoMetadata($product, 'de_DE');
+        $metadata->setRobotsIndex(false);
+        $this->entityManager()->flush();
+
+        $this->logInAsAdministrator();
+        $crawler = $this->client->request('GET', '/admin/products/' . $productId . '/edit');
+
+        self::assertCount(0, $crawler->filter('input[name$="[akawaka_seo][de_DE][robotsIndex]"][checked]'));
+        self::assertCount(1, $crawler->filter('input[name$="[akawaka_seo][en_US][robotsIndex]"][checked]'));
+    }
 }
