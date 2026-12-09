@@ -68,6 +68,16 @@ final class Configuration implements ConfigurationInterface
                         ->integerNode('page_size')->info('URLs per sitemap section (the protocol allows 50000).')->defaultValue(5000)->min(1)->max(50000)->end()
                     ->end()
                 ->end()
+                ->arrayNode('structured_data')
+                    ->info('Optional schema.org Product data. The return policy and the shipping rates are edited per channel in the admin.')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->scalarNode('brand_attribute')->info('Code of the product attribute holding the brand.')->defaultNull()->end()
+                        ->scalarNode('gtin_attribute')->info('Code of the product attribute holding the GTIN / EAN / UPC.')->defaultNull()->end()
+                        ->scalarNode('mpn_attribute')->info('Code of the product attribute holding the manufacturer part number.')->defaultNull()->end()
+                        ->integerNode('reviews_limit')->info('Accepted reviews printed as schema.org Review (0 to print none).')->defaultValue(5)->min(0)->end()
+                    ->end()
+                ->end()
             ->end()
         ;
 

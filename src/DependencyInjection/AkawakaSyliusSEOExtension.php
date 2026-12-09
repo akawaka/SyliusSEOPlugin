@@ -22,6 +22,7 @@ final class AkawakaSyliusSEOExtension extends Extension implements PrependExtens
         $container->setParameter('akawaka_sylius_seo.subjects', Configuration::withDefaultSubjects($config['subjects']));
         $container->setParameter('akawaka_sylius_seo.description_max_length', $config['description_max_length']);
         $container->setParameter('akawaka_sylius_seo.sitemap.page_size', $config['sitemap']['page_size']);
+        $container->setParameter('akawaka_sylius_seo.structured_data', $config['structured_data']);
 
         $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/../../config'));
         $loader->load('services.php');

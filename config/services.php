@@ -33,6 +33,7 @@ use Akawaka\SyliusSEOPlugin\Form\Type\RedirectType;
 use Akawaka\SyliusSEOPlugin\Menu\AdminMenuListener;
 use Akawaka\SyliusSEOPlugin\Form\Extension\ChannelTypeExtension;
 use Akawaka\SyliusSEOPlugin\Robots\RobotsTxtManager;
+use Akawaka\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
@@ -53,6 +54,7 @@ return static function (ContainerConfigurator $container): void {
         service('sylius.context.locale'),
         service('request_stack'),
         '%akawaka_sylius_seo.description_max_length%',
+        service('translator')->nullOnInvalid(),
     ]);
 
     $services->set(CurrentSubjectProvider::class)->args([
@@ -70,6 +72,8 @@ return static function (ContainerConfigurator $container): void {
         service('router'),
         service('sylius.context.channel'),
         service('sylius.context.locale'),
+        '%akawaka_sylius_seo.structured_data%',
+        service(ChannelSeoSettingsManager::class),
     ]);
 
     $services->set(SitemapGenerator::class)->args([
@@ -118,7 +122,15 @@ return static function (ContainerConfigurator $container): void {
         service('akawaka_seo.factory.robots_txt'),
         service('doctrine.orm.entity_manager'),
     ]);
-    $services->set(ChannelTypeExtension::class)->tag('form.type_extension');
+    $services->set(ChannelSeoSettingsManager::class)->args([
+        service('akawaka_seo.repository.channel_settings'),
+        service('akawaka_seo.factory.channel_settings'),
+        service('doctrine.orm.entity_manager'),
+    ]);
+    $services->set(ChannelTypeExtension::class)->args([
+        service(RobotsTxtManager::class),
+        service(ChannelSeoSettingsManager::class),
+    ])->tag('form.type_extension');
     $services->set(RobotsTxtController::class)->args([
         service(RobotsTxtManager::class),
         service('sylius.context.channel'),

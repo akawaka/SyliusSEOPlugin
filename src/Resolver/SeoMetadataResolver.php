@@ -9,8 +9,10 @@ use Akawaka\SyliusSEOPlugin\Repository\SeoMetadataRepository;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /** Merges stored SeoMetadata with the configured templates to produce the final head values. */
 final class SeoMetadataResolver
@@ -24,6 +26,7 @@ final class SeoMetadataResolver
         private readonly LocaleContextInterface $localeContext,
         private readonly RequestStack $requestStack,
         private readonly int $descriptionMaxLength,
+        private readonly ?TranslatorInterface $translator = null,
     ) {
     }
 
@@ -32,10 +35,11 @@ final class SeoMetadataResolver
         $channel = $this->channelContext->getChannel();
         \assert($channel instanceof ChannelInterface);
 
-        return $this->resolveFor($subject, $channel, $this->localeContext->getLocaleCode());
+        return $this->resolveFor($subject, $channel, $this->localeContext->getLocaleCode(), true);
     }
 
-    public function resolveFor(object $subject, ChannelInterface $channel, string $locale): ?ResolvedSeoMetadata
+    /** @param bool $storefront true for the current storefront request: the page number and filters of a category listing then shape the head */
+    public function resolveFor(object $subject, ChannelInterface $channel, string $locale, bool $storefront = false): ?ResolvedSeoMetadata
     {
         $type = $this->subjectTypes->resolveType($subject);
         if (null === $type || !method_exists($subject, 'getId') || null === $subject->getId()) {
@@ -57,16 +61,21 @@ final class SeoMetadataResolver
             ?? ($templates['description_template'] ? $this->renderer->render($templates['description_template'], $context) : '');
         $description = $this->truncate($description);
 
+        $listing = $storefront && $subject instanceof TaxonInterface ? $this->listingState() : null;
+        if (null !== $listing && $listing['page'] > 1) {
+            $title .= ' - ' . $this->pageLabel($listing['page']);
+        }
+
         $robots = sprintf(
             '%s,%s',
-            ($stored?->isRobotsIndex() ?? true) ? 'index' : 'noindex',
+            (($stored?->isRobotsIndex() ?? true) && !($listing['filtered'] ?? false)) ? 'index' : 'noindex',
             ($stored?->isRobotsFollow() ?? true) ? 'follow' : 'nofollow',
         );
 
         return new ResolvedSeoMetadata(
             title: $title,
             description: $description,
-            canonicalUrl: $this->firstFilled($stored?->getCanonicalUrl()) ?? $this->currentUrl(),
+            canonicalUrl: $this->firstFilled($stored?->getCanonicalUrl()) ?? $this->listingCanonical($listing),
             robots: $robots,
             ogTitle: $this->firstFilled($stored?->getOgTitle()) ?? $title,
             ogDescription: $this->truncate($this->firstFilled($stored?->getOgDescription()) ?? $description),
@@ -98,6 +107,45 @@ final class SeoMetadataResolver
         $lastSpace = mb_strrpos($cut, ' ');
 
         return rtrim(false !== $lastSpace && $lastSpace > 0 ? mb_substr($cut, 0, $lastSpace) : $cut, ' ,.;:-') . '…';
+    }
+
+    /**
+     * A filtered or sorted listing is canonicalised to the bare category (and kept out of the index), a
+     * paginated one is its own canonical so that every page can be crawled.
+     *
+     * @param array{page: int, filtered: bool}|null $listing
+     */
+    private function listingCanonical(?array $listing): string
+    {
+        $url = $this->currentUrl();
+        if (null === $listing || $listing['filtered'] || $listing['page'] < 2) {
+            return $url;
+        }
+
+        return $url . '?page=' . $listing['page'];
+    }
+
+    /** @return array{page: int, filtered: bool}|null */
+    private function listingState(): ?array
+    {
+        $request = $this->requestStack->getCurrentRequest();
+        if (null === $request) {
+            return null;
+        }
+
+        $filtered = false;
+        foreach ($request->query->all() as $key => $value) {
+            if ('page' !== $key && [] !== $value && '' !== $value) {
+                $filtered = true;
+            }
+        }
+
+        return ['page' => max(1, $request->query->getInt('page', 1)), 'filtered' => $filtered];
+    }
+
+    private function pageLabel(int $page): string
+    {
+        return $this->translator?->trans('akawaka_seo.listing.page', ['%page%' => $page]) ?? 'Page ' . $page;
     }
 
     private function currentUrl(): string

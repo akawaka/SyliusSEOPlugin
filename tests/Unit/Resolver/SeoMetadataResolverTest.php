@@ -15,6 +15,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -23,10 +24,11 @@ use Symfony\Component\Routing\RouterInterface;
 final class SeoMetadataResolverTest extends TestCase
 {
     private const SUBJECTS = [
+        'taxon' => ['class' => TaxonInterface::class, 'title_template' => '{name} | {channel}', 'description_template' => null],
         'product' => ['class' => ProductInterface::class, 'title_template' => '{name} | {channel}', 'description_template' => '{description}'],
     ];
 
-    private function resolver(?SeoMetadata $stored, int $maxLength = 160): SeoMetadataResolver
+    private function resolver(?SeoMetadata $stored, int $maxLength = 160, string $url = 'https://shop.test/en_US/products/mug?page=2'): SeoMetadataResolver
     {
         $channel = $this->createStub(ChannelInterface::class);
         $channel->method('getName')->willReturn('Shop');
@@ -41,7 +43,7 @@ final class SeoMetadataResolverTest extends TestCase
         $repository->method('findOneForSubject')->willReturn($stored);
 
         $requests = new RequestStack();
-        $requests->push(Request::create('https://shop.test/en_US/products/mug?page=2'));
+        $requests->push(Request::create($url));
 
         return new SeoMetadataResolver(
             new SubjectTypeResolver(self::SUBJECTS),
@@ -119,5 +121,42 @@ final class SeoMetadataResolverTest extends TestCase
         $unsaved = $this->createStub(ProductInterface::class);
         $unsaved->method('getId')->willReturn(null);
         self::assertNull($this->resolver(null)->resolve($unsaved));
+    }
+
+    private function taxon(): TaxonInterface
+    {
+        $taxon = $this->createStub(TaxonInterface::class);
+        $taxon->method('getId')->willReturn(3);
+        $taxon->method('getName')->willReturn('Mugs');
+
+        return $taxon;
+    }
+
+    public function testPaginatedListingIsItsOwnCanonical(): void
+    {
+        $metadata = $this->resolver(null, 160, 'https://shop.test/en_US/taxons/mugs?page=3')->resolve($this->taxon());
+
+        self::assertNotNull($metadata);
+        self::assertSame('Mugs | Shop - Page 3', $metadata->title);
+        self::assertSame('https://shop.test/en_US/taxons/mugs?page=3', $metadata->canonicalUrl);
+        self::assertSame('index,follow', $metadata->robots);
+    }
+
+    public function testFilteredListingIsNoIndexAndCanonicalisedToTheCategory(): void
+    {
+        $metadata = $this->resolver(null, 160, 'https://shop.test/en_US/taxons/mugs?page=2&criteria[color]=red')->resolve($this->taxon());
+
+        self::assertNotNull($metadata);
+        self::assertSame('noindex,follow', $metadata->robots);
+        self::assertSame('https://shop.test/en_US/taxons/mugs', $metadata->canonicalUrl);
+    }
+
+    public function testFirstPageOfAListingIsUntouched(): void
+    {
+        $metadata = $this->resolver(null, 160, 'https://shop.test/en_US/taxons/mugs?page=1')->resolve($this->taxon());
+
+        self::assertNotNull($metadata);
+        self::assertSame('Mugs | Shop', $metadata->title);
+        self::assertSame('https://shop.test/en_US/taxons/mugs', $metadata->canonicalUrl);
     }
 }

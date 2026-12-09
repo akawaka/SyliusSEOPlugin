@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Akawaka\SyliusSEOPlugin\Resolver;
 
+use Akawaka\SyliusSEOPlugin\Enum\ReturnFees;
 use Akawaka\SyliusSEOPlugin\Integration\Cms\CmsPages;
 use Akawaka\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
+use Akawaka\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Calculator\ProductVariantPricesCalculatorInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
@@ -22,12 +24,17 @@ use Symfony\Component\Routing\RouterInterface;
 /** Builds the schema.org JSON-LD graph (Organization, BreadcrumbList, Product / Offer / AggregateRating). */
 final class JsonLdBuilder
 {
+    private const NEW_CONDITION = 'https://schema.org/NewCondition';
+
     public function __construct(
         private readonly ProductVariantPricesCalculatorInterface $priceCalculator,
         private readonly AvailabilityCheckerInterface $availabilityChecker,
         private readonly RouterInterface $router,
         private readonly ChannelContextInterface $channelContext,
         private readonly LocaleContextInterface $localeContext,
+        /** @var array{brand_attribute?: ?string, gtin_attribute?: ?string, mpn_attribute?: ?string, reviews_limit?: int} */
+        private readonly array $options,
+        private readonly ChannelSeoSettingsManager $settings,
     ) {
     }
 
@@ -139,8 +146,16 @@ final class JsonLdBuilder
             'sku' => $product->getCode(),
             'image' => $image,
             'url' => $seo->canonicalUrl ?: null,
+            'brand' => $this->brand($product),
+            'gtin' => $this->attribute($product, $this->options['gtin_attribute'] ?? null),
+            'mpn' => $this->attribute($product, $this->options['mpn_attribute'] ?? null),
             'offers' => $this->offers($product, $channel, $seo->canonicalUrl),
         ];
+
+        $reviews = $this->reviews($product);
+        if ([] !== $reviews) {
+            $data['review'] = $reviews;
+        }
 
         $rating = $product->getAverageRating();
         $count = $product->getAcceptedReviews()->count();
@@ -149,6 +164,93 @@ final class JsonLdBuilder
         }
 
         return array_filter($data, static fn (mixed $value): bool => null !== $value);
+    }
+
+    /** @return array<string, mixed>|null */
+    private function brand(ProductInterface $product): ?array
+    {
+        $name = $this->attribute($product, $this->options['brand_attribute'] ?? null);
+
+        return null === $name ? null : ['@type' => 'Brand', 'name' => $name];
+    }
+
+    private function attribute(ProductInterface $product, ?string $code): ?string
+    {
+        if (null === $code || '' === $code) {
+            return null;
+        }
+
+        $value = $product->getAttributeByCodeAndLocale($code, $this->localeContext->getLocaleCode())?->getValue();
+
+        return is_scalar($value) && '' !== trim((string) $value) ? trim((string) $value) : null;
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function reviews(ProductInterface $product): array
+    {
+        $limit = $this->options['reviews_limit'] ?? 5;
+        $reviews = [];
+
+        foreach ($product->getAcceptedReviews() as $review) {
+            if (count($reviews) >= $limit) {
+                break;
+            }
+
+            $reviews[] = array_filter([
+                '@type' => 'Review',
+                'author' => ['@type' => 'Person', 'name' => $review->getAuthor()?->getFirstName() ?: 'Anonymous'],
+                'datePublished' => $review->getCreatedAt()?->format('Y-m-d'),
+                'name' => $review->getTitle(),
+                'reviewBody' => $review->getComment(),
+                'reviewRating' => ['@type' => 'Rating', 'ratingValue' => $review->getRating()],
+            ], static fn (mixed $value): bool => null !== $value && '' !== $value);
+        }
+
+        return $reviews;
+    }
+
+    /** @return array<string, mixed> */
+    private function merchantTerms(ChannelInterface $channel, string $currency): array
+    {
+        $settings = $this->settings->get($channel->getCode());
+        if (null === $settings) {
+            return [];
+        }
+
+        $terms = [];
+
+        $countries = $settings->getReturnCountries();
+        if (null !== $settings->getReturnDays() && [] !== $countries) {
+            $terms['hasMerchantReturnPolicy'] = [
+                '@type' => 'MerchantReturnPolicy',
+                'applicableCountry' => 1 === count($countries) ? $countries[0] : $countries,
+                'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                'merchantReturnDays' => $settings->getReturnDays(),
+                'returnFees' => ($settings->getReturnFees() ?? ReturnFees::Free)->schemaUrl(),
+            ];
+        }
+
+        $details = [];
+        foreach ($settings->getShippingRates() as $rate) {
+            $detail = [
+                '@type' => 'OfferShippingDetails',
+                'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => $this->price($rate['cost']), 'currency' => $currency],
+                'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => $rate['country']],
+            ];
+            if (null !== $rate['min_days'] && null !== $rate['max_days']) {
+                $detail['deliveryTime'] = [
+                    '@type' => 'ShippingDeliveryTime',
+                    'transitTime' => ['@type' => 'QuantitativeValue', 'minValue' => $rate['min_days'], 'maxValue' => $rate['max_days'], 'unitCode' => 'DAY'],
+                ];
+            }
+            $details[] = $detail;
+        }
+
+        if ([] !== $details) {
+            $terms['shippingDetails'] = 1 === count($details) ? $details[0] : $details;
+        }
+
+        return $terms;
     }
 
     /** @return array<string, mixed>|null */
@@ -181,6 +283,8 @@ final class JsonLdBuilder
                 'price' => $offers[0]['price'],
                 'priceCurrency' => $currency,
                 'availability' => $availability($offers[0]['inStock']),
+                'itemCondition' => self::NEW_CONDITION,
+                ...$this->merchantTerms($channel, $currency),
                 'url' => $url ?: null,
             ]);
         }
@@ -194,6 +298,8 @@ final class JsonLdBuilder
             'offerCount' => count($offers),
             'priceCurrency' => $currency,
             'availability' => $availability(in_array(true, array_column($offers, 'inStock'), true)),
+            'itemCondition' => self::NEW_CONDITION,
+            ...$this->merchantTerms($channel, $currency),
             'url' => $url ?: null,
         ]);
     }
