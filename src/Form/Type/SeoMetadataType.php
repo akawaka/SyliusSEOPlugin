@@ -6,6 +6,7 @@ namespace Akawaka\SyliusSEOPlugin\Form\Type;
 
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -15,7 +16,10 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\Regex;
 
-/** SEO overrides of one locale, edited as an array (the entity is created by the persister). */
+/**
+ * SEO overrides of one locale, edited as an array (the entity is created by the persister).
+ * The Open Graph image is chosen among the media of the subject (`og_images`, their paths).
+ */
 final class SeoMetadataType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -26,6 +30,9 @@ final class SeoMetadataType extends AbstractType
             $data = $event->getData();
             $event->setData((is_array($data) ? $data : []) + ['robotsIndex' => true, 'robotsFollow' => true]);
         });
+
+        /** @var list<string> $ogImages */
+        $ogImages = $options['og_images'];
 
         $builder
             ->add('metaTitle', TextType::class, [
@@ -61,16 +68,22 @@ final class SeoMetadataType extends AbstractType
                 'required' => false,
                 'attr' => ['rows' => 2],
             ])
-            ->add('ogImage', TextType::class, [
+            ->add('ogImage', ChoiceType::class, [
                 'label' => 'akawaka_seo.form.og_image',
+                'help' => 'akawaka_seo.form.og_image_help',
                 'required' => false,
-                'constraints' => [new Length(max: 2048), new Regex(pattern: '#^(https?://|/)#', message: 'akawaka_seo.form.url_format')],
+                'expanded' => true,
+                'multiple' => false,
+                'choices' => array_combine($ogImages, $ogImages),
+                'placeholder' => 'akawaka_seo.form.og_image_default',
+                'empty_data' => null,
             ])
         ;
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults(['label' => false]);
+        $resolver->setDefaults(['label' => false, 'og_images' => []]);
+        $resolver->setAllowedTypes('og_images', 'string[]');
     }
 }

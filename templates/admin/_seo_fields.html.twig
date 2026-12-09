@@ -11,25 +11,65 @@
                 </button>
             </h3>
             <div id="{{ itemId }}" class="accordion-collapse collapse {{ open ? 'show' : '' }}" data-bs-parent="#{{ accordionId }}">
-                <div class="accordion-body">
+                <div class="accordion-body" data-seo-block>
+                    {% set defaults = akawaka_seo_defaults(subject, localeForm.vars.name) %}
+                    {% set storefrontUrl = defaults.canonicalUrl|default(akawaka_seo_url(subject, localeForm.vars.name)) %}
+                    {% set hint = 'akawaka_seo.admin.default_template'|trans %}
                     <div class="border rounded p-3 mb-3 bg-body-tertiary" aria-label="{{ 'akawaka_seo.admin.serp_preview'|trans }}">
                         <div class="text-muted small mb-1">{{ 'akawaka_seo.admin.serp_preview'|trans }}</div>
-                        {% set storefrontUrl = akawaka_seo_url(subject, localeForm.vars.name) %}
-                        <div class="small text-success text-truncate" data-seo-serp-url>{{ storefrontUrl ?? (app.request.schemeAndHttpHost ~ ' › …') }}</div>
+                        <div class="small text-success text-truncate" data-seo-serp-url>{{ storefrontUrl ?: (app.request.schemeAndHttpHost ~ ' › …') }}</div>
                         <div class="fs-3 text-primary text-truncate" data-seo-serp-title></div>
                         <div class="text-body-secondary" data-seo-serp-description></div>
                     </div>
 
-                    {{ form_row(localeForm.metaTitle, {attr: {'data-seo-title': '', 'data-seo-counter': 60, placeholder: 'akawaka_seo.admin.default_template'|trans}}) }}
-                    {{ form_row(localeForm.metaDescription, {attr: {'data-seo-description': '', 'data-seo-counter': 160, rows: 3, placeholder: 'akawaka_seo.admin.default_template'|trans}}) }}
-                    {{ form_row(localeForm.canonicalUrl) }}
+                    <div class="border rounded p-3 mb-3 bg-body-tertiary" aria-label="{{ 'akawaka_seo.admin.social_preview'|trans }}" data-seo-social data-site-url="{{ defaults.siteUrl|default('') }}" data-site-name="{{ defaults.siteName|default('') }}">
+                        <div class="text-muted small mb-2">{{ 'akawaka_seo.admin.social_preview'|trans }}</div>
+                        <div class="card overflow-hidden" style="max-width: 500px">
+                            <div class="ratio bg-body-secondary" style="--bs-aspect-ratio: 52.4%" data-seo-social-image-box hidden>
+                                <img class="w-100 h-100" style="object-fit: cover" alt="" data-seo-social-image>
+                            </div>
+                            <div class="card-body py-2">
+                                <div class="text-uppercase text-muted small text-truncate" data-seo-social-domain></div>
+                                <div class="fw-bold" data-seo-social-title></div>
+                                <div class="text-muted small" data-seo-social-description></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{ form_row(localeForm.metaTitle, {attr: {'data-seo-title': '', 'data-seo-counter': 60, placeholder: defaults.title|default(hint)}}) }}
+                    {{ form_row(localeForm.metaDescription, {attr: {'data-seo-description': '', 'data-seo-counter': 160, rows: 3, placeholder: defaults.description|default(hint)}}) }}
+                    {{ form_row(localeForm.canonicalUrl, {attr: {placeholder: storefrontUrl}}) }}
                     <div class="row">
                         <div class="col-md-6">{{ form_row(localeForm.robotsIndex) }}</div>
                         <div class="col-md-6">{{ form_row(localeForm.robotsFollow) }}</div>
                     </div>
-                    {{ form_row(localeForm.ogTitle) }}
-                    {{ form_row(localeForm.ogDescription) }}
-                    {{ form_row(localeForm.ogImage) }}
+                    {{ form_row(localeForm.ogTitle, {attr: {'data-seo-og-title': '', placeholder: defaults.title|default(hint)}}) }}
+                    {{ form_row(localeForm.ogDescription, {attr: {'data-seo-og-description': '', placeholder: defaults.description|default(hint)}}) }}
+
+                    <div class="mb-3">
+                        {{ form_label(localeForm.ogImage) }}
+                        <div class="d-flex flex-wrap gap-2 mb-1">
+                            {% for radio in localeForm.ogImage %}
+                                {% set value = radio.vars.value %}
+                                {% set previewUrl = value is empty ? defaults.ogImage|default('') : akawaka_seo_image(value, 'og') %}
+                                <label class="border rounded p-1 text-center small" style="width: 130px; cursor: pointer" for="{{ radio.vars.id }}">
+                                    <input type="radio" class="form-check-input" id="{{ radio.vars.id }}" name="{{ radio.vars.full_name }}" value="{{ value }}" {{ radio.vars.checked ? 'checked' }} data-og-url="{{ previewUrl }}">
+                                    {% if value is empty %}
+                                        {% if defaults.ogImage|default(null) %}<img src="{{ akawaka_seo_image(defaults.ogImage, 'thumb') }}" class="d-block w-100 mt-1" style="height: 80px; object-fit: cover" alt="">{% endif %}
+                                        <span class="d-block mt-1">{{ radio.vars.label|trans }}</span>
+                                    {% else %}
+                                        <img src="{{ akawaka_seo_image(value, 'thumb') }}" class="d-block w-100 mt-1" style="height: 80px; object-fit: cover" alt="">
+                                        <span class="d-block mt-1 text-truncate" title="{{ value }}">{{ value|split('/')|last }}</span>
+                                    {% endif %}
+                                </label>
+                            {% endfor %}
+                        </div>
+                        {% if localeForm.ogImage.children|length < 2 %}
+                            <div class="form-text">{{ 'akawaka_seo.admin.og_image_none'|trans }}</div>
+                        {% endif %}
+                        {{ form_errors(localeForm.ogImage) }}
+                        {{ form_help(localeForm.ogImage) }}
+                    </div>
                 </div>
             </div>
         </div>
@@ -41,11 +81,38 @@
         if (window.akawakaSeoPreview) { return; }
         window.akawakaSeoPreview = true;
 
+        function text(field) {
+            return field.value || field.placeholder;
+        }
+
+        function absolute(url, base) {
+            if (!url) { return ''; }
+            try { return new URL(url, base || window.location.origin).href; } catch (e) { return url; }
+        }
+
         function refresh(block) {
             var title = block.querySelector('[data-seo-title]');
             var description = block.querySelector('[data-seo-description]');
-            block.querySelector('[data-seo-serp-title]').textContent = title.value || title.placeholder;
-            block.querySelector('[data-seo-serp-description]').textContent = description.value || description.placeholder;
+            var ogTitle = block.querySelector('[data-seo-og-title]');
+            var ogDescription = block.querySelector('[data-seo-og-description]');
+
+            // The Open Graph fields default to the meta title and description, whatever is typed in them.
+            if (!ogTitle.value) { ogTitle.placeholder = text(title); }
+            if (!ogDescription.value) { ogDescription.placeholder = text(description); }
+
+            block.querySelector('[data-seo-serp-title]').textContent = text(title);
+            block.querySelector('[data-seo-serp-description]').textContent = text(description);
+
+            var social = block.querySelector('[data-seo-social]');
+            var siteUrl = social.dataset.siteUrl;
+            var chosen = block.querySelector('input[type="radio"][data-og-url]:checked');
+            var image = chosen ? absolute(chosen.dataset.ogUrl, siteUrl) : '';
+            var box = social.querySelector('[data-seo-social-image-box]');
+            box.hidden = !image;
+            social.querySelector('[data-seo-social-image]').src = image;
+            social.querySelector('[data-seo-social-domain]').textContent = siteUrl ? new URL(siteUrl).host : (social.dataset.siteName || '');
+            social.querySelector('[data-seo-social-title]').textContent = text(ogTitle);
+            social.querySelector('[data-seo-social-description]').textContent = text(ogDescription);
 
             block.querySelectorAll('[data-seo-counter]').forEach(function (field) {
                 var max = parseInt(field.dataset.seoCounter, 10);
@@ -61,8 +128,9 @@
         }
 
         function init() {
-            document.querySelectorAll('[data-akawaka-seo]').forEach(function (block) {
+            document.querySelectorAll('[data-akawaka-seo] [data-seo-block]').forEach(function (block) {
                 block.addEventListener('input', function () { refresh(block); });
+                block.addEventListener('change', function () { refresh(block); });
                 refresh(block);
             });
         }

@@ -11,16 +11,16 @@ With strong expertise in PHP and Symfony, Akawaka builds web solutions tailored 
 
 <h1 align="center">Akawaka Sylius SEO Plugin</h1>
 
-<p align="center">Meta tags, canonical, <code>hreflang</code>, Open Graph and Twitter cards for <strong>Sylius 2.x</strong>, with per-entity overrides and configurable default templates.</p>
+<p align="center">Meta tags, canonical, <code>hreflang</code>, Open Graph for <strong>Sylius 2.x</strong>, with per-entity overrides and configurable default templates.</p>
 
 ## Features
 
-- **Meta title and description** per product and taxon, translated per locale, edited in an **SEO tab** of the admin forms with a search result (SERP) preview and character counters.
+- **Meta title and description** per product and taxon, translated per locale, edited in an **SEO tab** of the admin forms with a search result (SERP) preview, a social network (Open Graph) preview and character counters. An empty field shows, as placeholder and in both previews, what is actually published (the default template rendered for the item and the locale).
 - **Default templates** per subject type (`{name} | {channel}`), used whenever a field is empty; the description is stripped of HTML and truncated.
 - **Canonical URL** (current URL by default, overridable) and **robots** (`index`/`noindex`, `follow`/`nofollow`).
 - **`hreflang` alternates** for every locale enabled in the channel, plus `x-default` (the channel default locale).
 - **Category listings**: a paginated page (`?page=N`) is its own canonical with a « Page N » title suffix; any filtered or sorted listing (any other query parameter, whatever the search plugin) is `noindex,follow` and canonicalised to the bare category.
-- **Open Graph and Twitter cards**, with the first product image as default picture.
+- **Open Graph** tags (no `twitter:*` tag: social networks fall back on Open Graph). The picture is chosen in the SEO tab among the media of the product or category, the first one by default; images stored as a URL by earlier versions keep working.
 - **JSON-LD** structured data: `Organization` and `WebSite` on the home page, `BreadcrumbList`, `Product` with `Offer` / `AggregateOffer` (with `itemCondition`) and `AggregateRating`; optional `brand`, `gtin`, `mpn`, `Review`, and the return policy and shipping rates of each channel (see [Structured data](#structured-data)).
 - **XML sitemap** (`/sitemap.xml`): paginated product and taxon sections with `hreflang` alternates and images; `noindex` pages are left out.
 - **`robots.txt`** per channel (`/robots.txt`), editable in the channel form, with a default content and an automatic `Sitemap:` line.

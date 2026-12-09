@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Akawaka\SyliusSEOPlugin\Resolver;
 
+use Akawaka\SyliusSEOPlugin\Entity\SeoMetadataInterface;
 use Akawaka\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
 use Akawaka\SyliusSEOPlugin\Repository\SeoMetadataRepository;
 use Akawaka\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
@@ -12,6 +13,7 @@ use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
+use Sylius\Resource\Model\TranslatableInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -29,6 +31,7 @@ final class SeoMetadataResolver
         private readonly int $descriptionMaxLength,
         private readonly ?TranslatorInterface $translator = null,
         private readonly ?ChannelSeoSettingsManager $settings = null,
+        private readonly ?OgImageResolver $ogImages = null,
     ) {
     }
 
@@ -48,13 +51,31 @@ final class SeoMetadataResolver
             return null;
         }
 
-        $stored = $this->repository->findOneForSubject($type, (int) $subject->getId(), $locale);
+        return $this->build($subject, $type, $channel, $locale, $storefront, $this->repository->findOneForSubject($type, (int) $subject->getId(), $locale));
+    }
+
+    /**
+     * What is published when no override is stored: the configured templates and the first media. The name and
+     * the description are read in the translation of the locale, so every locale tab of the admin gets its own values.
+     */
+    public function resolveDefaults(object $subject, ChannelInterface $channel, string $locale): ?ResolvedSeoMetadata
+    {
+        $type = $this->subjectTypes->resolveType($subject);
+        if (null === $type || !method_exists($subject, 'getId') || null === $subject->getId()) {
+            return null;
+        }
+
+        return $this->build($subject, $type, $channel, $locale, false, null, true);
+    }
+
+    private function build(object $subject, string $type, ChannelInterface $channel, string $locale, bool $storefront, ?SeoMetadataInterface $stored, bool $byTranslation = false): ResolvedSeoMetadata
+    {
         $templates = $this->subjectTypes->templatesFor($type);
 
         $context = [
             'subject' => $subject,
-            'name' => method_exists($subject, 'getName') ? $subject->getName() : '',
-            'description' => $this->plainText(method_exists($subject, 'getDescription') ? (string) $subject->getDescription() : ''),
+            'name' => $byTranslation ? $this->translated($subject, $locale, 'getName') : (method_exists($subject, 'getName') ? $subject->getName() : ''),
+            'description' => $this->plainText($byTranslation ? $this->translated($subject, $locale, 'getDescription') : (method_exists($subject, 'getDescription') ? (string) $subject->getDescription() : '')),
             'channel' => $channel->getName(),
         ];
 
@@ -81,12 +102,28 @@ final class SeoMetadataResolver
             robots: $robots,
             ogTitle: $this->firstFilled($stored?->getOgTitle()) ?? $title,
             ogDescription: $this->truncate($this->firstFilled($stored?->getOgDescription()) ?? $description),
-            ogImage: $this->firstFilled($stored?->getOgImage()),
+            ogImage: null !== ($override = $this->firstFilled($stored?->getOgImage())) ? ($this->ogImages?->urlFor($override) ?? $override) : $this->ogImages?->defaultFor($subject),
             ogType: $subject instanceof ProductInterface ? 'product' : 'website',
             ogLocale: $locale,
             siteName: $this->settings?->get($channel->getCode())?->getSiteName() ?? (string) $channel->getName(),
             alternates: $this->alternates->generate($subject, $channel),
         );
+    }
+
+    /** Reads a translated string in a given locale, without touching the current locale of the entity. */
+    private function translated(object $subject, string $locale, string $getter): string
+    {
+        if (!$subject instanceof TranslatableInterface) {
+            return '';
+        }
+
+        foreach ($subject->getTranslations() as $translation) {
+            if ($translation->getLocale() === $locale && method_exists($translation, $getter)) {
+                return (string) $translation->{$getter}();
+            }
+        }
+
+        return '';
     }
 
     private function firstFilled(?string $value): ?string

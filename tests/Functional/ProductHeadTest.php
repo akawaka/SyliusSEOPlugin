@@ -19,7 +19,8 @@ final class ProductHeadTest extends FunctionalTestCase
         self::assertStringEndsWith($this->productUrl($product), (string) $this->attribute($crawler, 'link[rel="canonical"]', 'href'));
         self::assertSame('product', $this->attribute($crawler, 'meta[property="og:type"]', 'content'));
         self::assertSame('en-US', $this->attribute($crawler, 'link[rel="alternate"]', 'hreflang'));
-        self::assertNotNull($this->attribute($crawler, 'meta[name="twitter:card"]', 'content'));
+        self::assertNotNull($this->attribute($crawler, 'meta[property="og:title"]', 'content'));
+        self::assertSame(0, $crawler->filter('meta[name^="twitter:"]')->count(), 'Only Open Graph tags are printed.');
     }
 
     public function testStoredMetadataOverridesTemplates(): void
