@@ -30,5 +30,10 @@
     {% set cmsPage = akawaka_seo_subject() %}
     {% if cmsPage %}
         <script type="application/ld+json">{{ akawaka_seo_json_ld(cmsPage) }}</script>
+    {% else %}
+        {% set siteJsonLd = akawaka_seo_site_json_ld() %}
+        {% if siteJsonLd %}
+            <script type="application/ld+json">{{ siteJsonLd|raw }}</script>
+        {% endif %}
     {% endif %}
 {% endif %}

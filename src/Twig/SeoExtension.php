@@ -33,6 +33,7 @@ final class SeoExtension extends AbstractExtension
             new TwigFunction('akawaka_seo_metadata', $this->metadata(...)),
             new TwigFunction('akawaka_seo_subject', $this->subjectProvider->get(...)),
             new TwigFunction('akawaka_seo_url', $this->storefrontUrl(...)),
+            new TwigFunction('akawaka_seo_site_json_ld', $this->siteJsonLd(...), ['is_safe' => ['html']]),
             new TwigFunction('akawaka_seo_json_ld', $this->jsonLd(...), ['is_safe' => ['html']]),
         ];
     }
@@ -56,9 +57,23 @@ final class SeoExtension extends AbstractExtension
     /** Returns the JSON-LD nodes as a string that is safe to embed in a script tag. */
     public function jsonLd(object $subject, ?ResolvedSeoMetadata $seo = null, ?string $image = null): string
     {
-        $nodes = $this->jsonLdBuilder->build($subject, $seo, $image);
+        return $this->encode($this->jsonLdBuilder->build($subject, $seo, $image));
+    }
 
+    /** @param list<array<string, mixed>> $nodes */
+    private function encode(array $nodes): string
+    {
         return (string) json_encode($nodes, \JSON_HEX_TAG | \JSON_HEX_AMP | \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE | \JSON_PRESERVE_ZERO_FRACTION);
+    }
+
+    /** The JSON-LD of the site (Organization, WebSite) on the home page, null on every other page. */
+    public function siteJsonLd(): ?string
+    {
+        if ('sylius_shop_homepage' !== $this->requestStack->getMainRequest()?->attributes->get('_route')) {
+            return null;
+        }
+
+        return $this->encode($this->jsonLdBuilder->buildSite());
     }
 
     /** Storefront URL of a subject in a locale, or null while it has no slug there (e.g. on creation). */
