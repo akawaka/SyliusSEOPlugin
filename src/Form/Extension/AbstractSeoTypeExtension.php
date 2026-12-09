@@ -6,6 +6,7 @@ namespace Akawaka\SyliusSEOPlugin\Form\Extension;
 
 use Akawaka\SyliusSEOPlugin\Form\Type\SeoSubjectType;
 use Akawaka\SyliusSEOPlugin\Persister\SeoMetadataPersister;
+use Akawaka\SyliusSEOPlugin\Resolver\OgImageResolver;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
@@ -14,8 +15,10 @@ use Symfony\Component\Form\FormEvents;
 /** Adds the unmapped `akawaka_seo` field to the admin form of an SEO subject. */
 abstract class AbstractSeoTypeExtension extends AbstractTypeExtension
 {
-    public function __construct(private readonly SeoMetadataPersister $persister)
-    {
+    public function __construct(
+        private readonly SeoMetadataPersister $persister,
+        private readonly OgImageResolver $ogImages,
+    ) {
     }
 
     abstract protected function subjectType(): string;
@@ -33,6 +36,7 @@ abstract class AbstractSeoTypeExtension extends AbstractTypeExtension
                 'mapped' => false,
                 'required' => false,
                 'label' => false,
+                'images' => $this->ogImages->pathsOf($subject),
                 'data' => $this->persister->load($this->subjectType(), null === $id ? null : (int) $id),
             ]);
         });

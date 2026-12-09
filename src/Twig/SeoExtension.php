@@ -8,7 +8,11 @@ use Akawaka\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
 use Akawaka\SyliusSEOPlugin\Resolver\AlternateUrlGenerator;
 use Akawaka\SyliusSEOPlugin\Resolver\CurrentSubjectProvider;
 use Akawaka\SyliusSEOPlugin\Resolver\JsonLdBuilder;
+use Akawaka\SyliusSEOPlugin\Resolver\OgImageResolver;
 use Akawaka\SyliusSEOPlugin\Resolver\SeoMetadataResolver;
+use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
+use Sylius\Component\Core\Model\ChannelInterface;
+use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Resource\Model\TranslatableInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Extension\AbstractExtension;
@@ -24,6 +28,9 @@ final class SeoExtension extends AbstractExtension
         private readonly JsonLdBuilder $jsonLdBuilder,
         private readonly AlternateUrlGenerator $urls,
         private readonly RequestStack $requestStack,
+        private readonly OgImageResolver $ogImages,
+        /** @var ChannelRepositoryInterface<ChannelInterface> */
+        private readonly ChannelRepositoryInterface $channelRepository,
     ) {
     }
 
@@ -32,6 +39,8 @@ final class SeoExtension extends AbstractExtension
         return [
             new TwigFunction('akawaka_seo_metadata', $this->metadata(...)),
             new TwigFunction('akawaka_seo_subject', $this->subjectProvider->get(...)),
+            new TwigFunction('akawaka_seo_defaults', $this->defaults(...)),
+            new TwigFunction('akawaka_seo_image', $this->image(...)),
             new TwigFunction('akawaka_seo_url', $this->storefrontUrl(...)),
             new TwigFunction('akawaka_seo_site_json_ld', $this->siteJsonLd(...), ['is_safe' => ['html']]),
             new TwigFunction('akawaka_seo_json_ld', $this->jsonLd(...), ['is_safe' => ['html']]),
@@ -74,6 +83,47 @@ final class SeoExtension extends AbstractExtension
         }
 
         return $this->encode($this->jsonLdBuilder->buildSite());
+    }
+
+    /**
+     * What a locale publishes when its fields are left empty, to preview it in the admin form.
+     * Null while the subject is not saved yet.
+     *
+     * @return array{title: string, description: string, canonicalUrl: string, ogImage: ?string, siteName: string, siteUrl: string}|null
+     */
+    public function defaults(?object $subject, string $locale): ?array
+    {
+        $channel = $subject instanceof ProductInterface ? $subject->getChannels()->first() : null;
+        if (!$channel instanceof ChannelInterface) {
+            $channel = $this->channelRepository->findOneBy(['enabled' => true]) ?? $this->channelRepository->findOneBy([]);
+        }
+
+        if (null === $subject || !$channel instanceof ChannelInterface) {
+            return null;
+        }
+
+        $defaults = $this->resolver->resolveDefaults($subject, $channel, $locale);
+        if (null === $defaults) {
+            return null;
+        }
+
+        $url = $this->urls->urlFor($subject, $locale) ?? '';
+        $parts = parse_url($url);
+
+        return [
+            'title' => $defaults->title,
+            'description' => $defaults->description,
+            'canonicalUrl' => $url,
+            'ogImage' => $defaults->ogImage,
+            'siteName' => $defaults->siteName,
+            'siteUrl' => isset($parts['scheme'], $parts['host']) ? $parts['scheme'] . '://' . $parts['host'] . (isset($parts['port']) ? ':' . $parts['port'] : '') : '',
+        ];
+    }
+
+    /** URL of a media path (or stored URL) as published (`og`) or as shown in the admin selector (`thumb`). */
+    public function image(string $value, string $variant = 'og'): string
+    {
+        return 'thumb' === $variant ? $this->ogImages->thumbnailFor($value) : $this->ogImages->urlFor($value);
     }
 
     /** Storefront URL of a subject in a locale, or null while it has no slug there (e.g. on creation). */

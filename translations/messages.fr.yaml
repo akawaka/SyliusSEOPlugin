@@ -4,6 +4,8 @@ akawaka_seo:
         robots_txt: robots.txt
         channel_settings: Organisation, retours et livraison
         serp_preview: Aperçu dans les résultats de recherche
+        social_preview: Aperçu sur les réseaux sociaux
+        og_image_none: "Cet élément n'a pas encore d'image : ajoutez-en une dans ses médias pour la choisir ici."
         default_template: Template par défaut
     form:
         meta_title: Meta title
@@ -13,7 +15,9 @@ akawaka_seo:
         robots_follow: Autoriser le suivi des liens (follow)
         og_title: Titre Open Graph
         og_description: Description Open Graph
-        og_image: URL de l'image Open Graph
+        og_image: Image Open Graph
+        og_image_help: Image affichée quand la page est partagée sur les réseaux sociaux, à choisir parmi les médias de cet élément.
+        og_image_default: Automatique (première image)
         robots_txt: Contenu du robots.txt
         robots_txt_help: Laisser vide pour servir le contenu par défaut. Une ligne Sitemap est ajoutée automatiquement si absente.
     ui:

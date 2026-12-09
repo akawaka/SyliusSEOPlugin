@@ -13,6 +13,7 @@ use Akawaka\SyliusSEOPlugin\Persister\SeoMetadataPersister;
 use Akawaka\SyliusSEOPlugin\Resolver\AlternateUrlGenerator;
 use Akawaka\SyliusSEOPlugin\Resolver\CurrentSubjectProvider;
 use Akawaka\SyliusSEOPlugin\Resolver\JsonLdBuilder;
+use Akawaka\SyliusSEOPlugin\Resolver\OgImageResolver;
 use Akawaka\SyliusSEOPlugin\Resolver\PlaceholderRenderer;
 use Akawaka\SyliusSEOPlugin\Resolver\SeoMetadataResolver;
 use Akawaka\SyliusSEOPlugin\Resolver\SubjectTypeResolver;
@@ -46,6 +47,8 @@ return static function (ContainerConfigurator $container): void {
     $services->set(AlternateUrlGenerator::class);
     $services->set(SubjectTypeResolver::class)->args(['%akawaka_sylius_seo.subjects%']);
 
+    $services->set(OgImageResolver::class)->args([service('liip_imagine.cache.manager')]);
+
     $services->set(SeoMetadataResolver::class)->args([
         service(SubjectTypeResolver::class),
         service('akawaka_seo.repository.seo_metadata'),
@@ -57,6 +60,7 @@ return static function (ContainerConfigurator $container): void {
         '%akawaka_sylius_seo.description_max_length%',
         service('translator')->nullOnInvalid(),
         service(ChannelSeoSettingsManager::class),
+        service(OgImageResolver::class),
     ]);
 
     $services->set(CurrentSubjectProvider::class)->args([
@@ -91,7 +95,9 @@ return static function (ContainerConfigurator $container): void {
     ]);
     $services->set(SitemapController::class)->args([service(SitemapGenerator::class)])->public();
 
-    $services->set(SeoExtension::class)->tag('twig.extension');
+    $services->set(SeoExtension::class)
+        ->arg('$channelRepository', service('sylius.repository.channel'))
+        ->tag('twig.extension');
 
     $services->set(TitleReplacementListener::class)
         ->tag('kernel.event_listener', ['event' => 'kernel.response', 'priority' => -100]);
