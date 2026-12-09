@@ -21,7 +21,7 @@ With strong expertise in PHP and Symfony, Akawaka builds web solutions tailored 
 - **`hreflang` alternates** for every locale enabled in the channel, plus `x-default` (the channel default locale).
 - **Category listings**: a paginated page (`?page=N`) is its own canonical with a « Page N » title suffix; any filtered or sorted listing (any other query parameter, whatever the search plugin) is `noindex,follow` and canonicalised to the bare category.
 - **Open Graph and Twitter cards**, with the first product image as default picture.
-- **JSON-LD** structured data: `Organization`, `BreadcrumbList`, `Product` with `Offer` / `AggregateOffer` (with `itemCondition`) and `AggregateRating`.
+- **JSON-LD** structured data: `Organization`, `BreadcrumbList`, `Product` with `Offer` / `AggregateOffer` (with `itemCondition`) and `AggregateRating`; optional `brand`, `gtin`, `mpn`, `Review`, return policy and shipping details (see [Structured data](#structured-data)).
 - **XML sitemap** (`/sitemap.xml`): paginated product and taxon sections with `hreflang` alternates and images; `noindex` pages are left out.
 - **`robots.txt`** per channel (`/robots.txt`), editable in the channel form, with a default content and an automatic `Sitemap:` line.
 - **Redirections** 301/302 managed in **SEO → Redirections**, applied when a URL answers 404, with hit counters. A 301 is created automatically when the slug of a product or taxon changes (existing chains are collapsed).
@@ -107,6 +107,21 @@ akawaka_sylius_seo:
 ```
 
 Available placeholders: `{name}`, `{description}`, `{channel}` and any property of the entity through `{subject.code}`; unknown placeholders render empty.
+
+## Structured data
+
+Sylius has no brand or GTIN field: point the plugin to the product attributes holding them. The return policy and the flat shipping rate are printed on every offer (Google Merchant listings) when configured.
+
+```yaml
+akawaka_sylius_seo:
+    structured_data:
+        brand_attribute: brand      # product attribute code
+        gtin_attribute: ean
+        mpn_attribute: ~
+        reviews_limit: 5            # accepted reviews printed as Review, 0 for none
+        return_policy: { days: 30, country: FR }                           # free returns; omit "days" to skip
+        shipping: { cost: 4.9, country: FR, min_days: 1, max_days: 3 }    # omit "cost" to skip
+```
 
 ## CMS pages
 

@@ -30,6 +30,8 @@ final class JsonLdBuilder
         private readonly RouterInterface $router,
         private readonly ChannelContextInterface $channelContext,
         private readonly LocaleContextInterface $localeContext,
+        /** @var array{brand_attribute?: ?string, gtin_attribute?: ?string, mpn_attribute?: ?string, reviews_limit?: int, return_policy?: array{days?: ?int, country?: ?string}, shipping?: array{cost?: ?float, country?: ?string, min_days?: ?int, max_days?: ?int}} */
+        private readonly array $options = [],
     ) {
     }
 
@@ -141,8 +143,16 @@ final class JsonLdBuilder
             'sku' => $product->getCode(),
             'image' => $image,
             'url' => $seo->canonicalUrl ?: null,
+            'brand' => $this->brand($product),
+            'gtin' => $this->attribute($product, $this->options['gtin_attribute'] ?? null),
+            'mpn' => $this->attribute($product, $this->options['mpn_attribute'] ?? null),
             'offers' => $this->offers($product, $channel, $seo->canonicalUrl),
         ];
+
+        $reviews = $this->reviews($product);
+        if ([] !== $reviews) {
+            $data['review'] = $reviews;
+        }
 
         $rating = $product->getAverageRating();
         $count = $product->getAcceptedReviews()->count();
@@ -151,6 +161,84 @@ final class JsonLdBuilder
         }
 
         return array_filter($data, static fn (mixed $value): bool => null !== $value);
+    }
+
+    /** @return array<string, mixed>|null */
+    private function brand(ProductInterface $product): ?array
+    {
+        $name = $this->attribute($product, $this->options['brand_attribute'] ?? null);
+
+        return null === $name ? null : ['@type' => 'Brand', 'name' => $name];
+    }
+
+    private function attribute(ProductInterface $product, ?string $code): ?string
+    {
+        if (null === $code || '' === $code) {
+            return null;
+        }
+
+        $value = $product->getAttributeByCodeAndLocale($code, $this->localeContext->getLocaleCode())?->getValue();
+
+        return is_scalar($value) && '' !== trim((string) $value) ? trim((string) $value) : null;
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function reviews(ProductInterface $product): array
+    {
+        $limit = $this->options['reviews_limit'] ?? 5;
+        $reviews = [];
+
+        foreach ($product->getAcceptedReviews() as $review) {
+            if (count($reviews) >= $limit) {
+                break;
+            }
+
+            $reviews[] = array_filter([
+                '@type' => 'Review',
+                'author' => ['@type' => 'Person', 'name' => $review->getAuthor()?->getFirstName() ?: 'Anonymous'],
+                'datePublished' => $review->getCreatedAt()?->format('Y-m-d'),
+                'name' => $review->getTitle(),
+                'reviewBody' => $review->getComment(),
+                'reviewRating' => ['@type' => 'Rating', 'ratingValue' => $review->getRating()],
+            ], static fn (mixed $value): bool => null !== $value && '' !== $value);
+        }
+
+        return $reviews;
+    }
+
+    /** @return array<string, mixed> */
+    private function merchantTerms(string $currency): array
+    {
+        $terms = [];
+
+        $return = $this->options['return_policy'] ?? [];
+        if (isset($return['days'], $return['country'])) {
+            $terms['hasMerchantReturnPolicy'] = [
+                '@type' => 'MerchantReturnPolicy',
+                'applicableCountry' => $return['country'],
+                'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                'merchantReturnDays' => $return['days'],
+                'returnFees' => 'https://schema.org/FreeReturn',
+            ];
+        }
+
+        $shipping = $this->options['shipping'] ?? [];
+        if (isset($shipping['cost'], $shipping['country'])) {
+            $details = [
+                '@type' => 'OfferShippingDetails',
+                'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => number_format($shipping['cost'], 2, '.', ''), 'currency' => $currency],
+                'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => $shipping['country']],
+            ];
+            if (isset($shipping['min_days'], $shipping['max_days'])) {
+                $details['deliveryTime'] = [
+                    '@type' => 'ShippingDeliveryTime',
+                    'transitTime' => ['@type' => 'QuantitativeValue', 'minValue' => $shipping['min_days'], 'maxValue' => $shipping['max_days'], 'unitCode' => 'DAY'],
+                ];
+            }
+            $terms['shippingDetails'] = $details;
+        }
+
+        return $terms;
     }
 
     /** @return array<string, mixed>|null */
@@ -184,6 +272,7 @@ final class JsonLdBuilder
                 'priceCurrency' => $currency,
                 'availability' => $availability($offers[0]['inStock']),
                 'itemCondition' => self::NEW_CONDITION,
+                ...$this->merchantTerms($currency),
                 'url' => $url ?: null,
             ]);
         }
@@ -198,6 +287,7 @@ final class JsonLdBuilder
             'priceCurrency' => $currency,
             'availability' => $availability(in_array(true, array_column($offers, 'inStock'), true)),
             'itemCondition' => self::NEW_CONDITION,
+            ...$this->merchantTerms($currency),
             'url' => $url ?: null,
         ]);
     }

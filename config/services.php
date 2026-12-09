@@ -71,6 +71,7 @@ return static function (ContainerConfigurator $container): void {
         service('router'),
         service('sylius.context.channel'),
         service('sylius.context.locale'),
+        '%akawaka_sylius_seo.structured_data%',
     ]);
 
     $services->set(SitemapGenerator::class)->args([
