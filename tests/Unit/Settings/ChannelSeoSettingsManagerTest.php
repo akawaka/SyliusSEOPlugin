@@ -51,6 +51,9 @@ final class ChannelSeoSettingsManagerTest extends TestCase
             'return_days' => 30,
             'return_countries' => ['FR', 'FR', ''],
             'return_fees' => ReturnFees::Free,
+            'site_name' => ' Acme ',
+            'logo_url' => '/logo.png',
+            'same_as' => "https://a.test\n\n https://b.test \nhttps://a.test",
             'shipping_rates' => [
                 ['country' => 'FR', 'cost' => 489.99999, 'min_days' => 1, 'max_days' => null],
                 ['country' => '', 'cost' => 100, 'min_days' => null, 'max_days' => null],

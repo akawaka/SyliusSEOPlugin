@@ -13,9 +13,9 @@ use Sylius\Resource\Factory\FactoryInterface;
 
 /**
  * Reads and writes the merchant SEO settings of a channel. The admin form hands over an array
- * (return_days, return_countries, return_fees, shipping_rates) that is stashed on submit and written once the channel is saved.
+ * (return policy, shipping rates, site name, logo and sameAs) that is stashed on submit and written once the channel is saved.
  *
- * @phpstan-type FormData array{return_days: ?int, return_countries: list<string>, return_fees: ?ReturnFees, shipping_rates: list<array{country: string, cost: int, min_days: ?int, max_days: ?int}>}
+ * @phpstan-type FormData array{return_days: ?int, return_countries: list<string>, return_fees: ?ReturnFees, shipping_rates: list<array{country: string, cost: int, min_days: ?int, max_days: ?int}>, site_name: ?string, logo_url: ?string, same_as: string}
  */
 final class ChannelSeoSettingsManager
 {
@@ -57,6 +57,9 @@ final class ChannelSeoSettingsManager
             'return_countries' => $settings?->getReturnCountries() ?? [],
             'return_fees' => $settings?->getReturnFees(),
             'shipping_rates' => $settings?->getShippingRates() ?? [],
+            'site_name' => $settings?->getSiteName(),
+            'logo_url' => $settings?->getLogoUrl(),
+            'same_as' => implode("\n", $settings?->getSameAs() ?? []),
         ];
     }
 
@@ -91,6 +94,9 @@ final class ChannelSeoSettingsManager
         $settings->setReturnCountries($this->countries($data['return_countries'] ?? []));
         $settings->setReturnFees($fees instanceof ReturnFees ? $fees : null);
         $settings->setShippingRates($this->rates($data['shipping_rates'] ?? []));
+        $settings->setSiteName($this->text($data['site_name'] ?? null));
+        $settings->setLogoUrl($this->text($data['logo_url'] ?? null));
+        $settings->setSameAs($this->urls($data['same_as'] ?? ''));
 
         if ($settings->isEmpty()) {
             $isNew || $this->entityManager->remove($settings);
@@ -100,6 +106,21 @@ final class ChannelSeoSettingsManager
 
         unset($this->loaded[$code]);
         $this->entityManager->flush();
+    }
+
+    private function text(mixed $value): ?string
+    {
+        return is_string($value) && '' !== trim($value) ? trim($value) : null;
+    }
+
+    /** @return list<string> one URL per line, blank lines and duplicates dropped */
+    private function urls(mixed $value): array
+    {
+        if (!is_string($value)) {
+            return [];
+        }
+
+        return array_values(array_unique(array_filter(array_map('trim', preg_split('/\R/', $value) ?: []), static fn (string $url): bool => '' !== $url)));
     }
 
     /** @return list<string> */
