@@ -34,10 +34,11 @@ final class ChannelSeoSettingsTest extends FunctionalTestCase
         self::assertCount(1, $rows);
         self::assertSame(30, $rows[0]->getReturnDays());
         self::assertSame(['FR', 'BE'], $rows[0]->getReturnCountries());
-        self::assertSame(
-            [['country' => 'FR', 'cost' => 490, 'min_days' => 1, 'max_days' => 3], ['country' => 'BE', 'cost' => 990, 'min_days' => null, 'max_days' => null]],
-            $rows[0]->getShippingRates(),
-        );
+        // MySQL stores JSON objects with sorted keys: compare the rows without caring about the key order.
+        $rates = $rows[0]->getShippingRates();
+        self::assertCount(2, $rates);
+        self::assertEquals(['country' => 'FR', 'cost' => 490, 'min_days' => 1, 'max_days' => 3], $rates[0]);
+        self::assertEquals(['country' => 'BE', 'cost' => 990, 'min_days' => null, 'max_days' => null], $rates[1]);
     }
 
     public function testInvertedDeliveryTimesAreRejected(): void
