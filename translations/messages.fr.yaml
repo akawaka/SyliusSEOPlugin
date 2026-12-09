@@ -2,7 +2,7 @@ akawaka_seo:
     admin:
         title: SEO
         robots_txt: robots.txt
-        channel_settings: Retours et livraison
+        channel_settings: Organisation, retours et livraison
         serp_preview: Aperçu dans les résultats de recherche
         default_template: Template par défaut
     form:
@@ -38,6 +38,12 @@ akawaka_seo:
             permanent: 301 - Déplacée définitivement
             temporary: 302 - Trouvée (temporaire)
     channel_settings:
+        site_name: Nom du site
+        site_name_help: Nom de l'organisation dans les données structurées et dans og:site_name. Par défaut, le nom du channel.
+        logo_url: Logo
+        logo_url_help: URL absolue, ou chemin commençant par un slash, du logo affiché dans les données structurées de l'Organization.
+        same_as: Profils officiels
+        same_as_help: Une URL par ligne (réseaux sociaux, fiches officielles), affichées en sameAs dans les données structurées de l'Organization.
         return_days: Délai de retour (jours)
         return_days_help: Affiché comme politique de retour sur les produits. Laisser vide pour ne pas la publier.
         return_countries: Pays où les retours sont acceptés

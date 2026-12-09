@@ -51,6 +51,7 @@ final class ChannelTypeExtension extends AbstractTypeExtension
                 'required' => false,
                 'label' => false,
                 'currency' => $channel->getBaseCurrency()?->getCode() ?? 'EUR',
+                'default_site_name' => (string) $channel->getName(),
                 'data' => $this->settings->formData($channel->getCode()),
             ]);
         });

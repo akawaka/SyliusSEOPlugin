@@ -35,6 +35,16 @@ class ChannelSeoSettings implements ChannelSeoSettingsInterface
     #[ORM\Column(name: 'shipping_rates', type: 'json')]
     private array $shippingRates = [];
 
+    #[ORM\Column(name: 'site_name', type: 'string', length: 255, nullable: true)]
+    private ?string $siteName = null;
+
+    #[ORM\Column(name: 'logo_url', type: 'string', length: 2048, nullable: true)]
+    private ?string $logoUrl = null;
+
+    /** @var list<string>|null */
+    #[ORM\Column(name: 'same_as', type: 'json', nullable: true)]
+    private ?array $sameAs = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -90,8 +100,48 @@ class ChannelSeoSettings implements ChannelSeoSettingsInterface
         $this->shippingRates = array_values($shippingRates);
     }
 
+    public function getSiteName(): ?string
+    {
+        return $this->blankToNull($this->siteName);
+    }
+
+    public function setSiteName(?string $siteName): void
+    {
+        $this->siteName = $this->blankToNull($siteName);
+    }
+
+    public function getLogoUrl(): ?string
+    {
+        return $this->blankToNull($this->logoUrl);
+    }
+
+    public function setLogoUrl(?string $logoUrl): void
+    {
+        $this->logoUrl = $this->blankToNull($logoUrl);
+    }
+
+    public function getSameAs(): array
+    {
+        return $this->sameAs ?? [];
+    }
+
+    public function setSameAs(array $sameAs): void
+    {
+        $this->sameAs = array_values($sameAs);
+    }
+
     public function isEmpty(): bool
     {
-        return null === $this->returnDays && [] === $this->returnCountries && [] === $this->shippingRates;
+        return null === $this->returnDays &&
+            [] === $this->returnCountries &&
+            [] === $this->shippingRates &&
+            null === $this->getSiteName() &&
+            null === $this->getLogoUrl() &&
+            [] === $this->getSameAs();
+    }
+
+    private function blankToNull(?string $value): ?string
+    {
+        return null !== $value && '' !== trim($value) ? trim($value) : null;
     }
 }
