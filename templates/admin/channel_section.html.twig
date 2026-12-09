@@ -10,3 +10,14 @@
         </div>
     </div>
 {% endif %}
+
+{% if form.akawaka_seo_settings is defined %}
+    <div class="g-col-12 card mb-3">
+        <div class="card-header">
+            <div class="card-title">{{ 'akawaka_seo.admin.channel_settings'|trans }}</div>
+        </div>
+        <div class="card-body">
+            {{ form_widget(form.akawaka_seo_settings) }}
+        </div>
+    </div>
+{% endif %}

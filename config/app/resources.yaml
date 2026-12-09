@@ -32,3 +32,10 @@ sylius_resource:
                 interface: Akawaka\SyliusSEOPlugin\Entity\RobotsTxtInterface
                 factory: Sylius\Resource\Factory\Factory
                 repository: Akawaka\SyliusSEOPlugin\Repository\RobotsTxtRepository
+        akawaka_seo.channel_settings:
+            driver: doctrine/orm
+            classes:
+                model: Akawaka\SyliusSEOPlugin\Entity\ChannelSeoSettings
+                interface: Akawaka\SyliusSEOPlugin\Entity\ChannelSeoSettingsInterface
+                factory: Sylius\Resource\Factory\Factory
+                repository: Akawaka\SyliusSEOPlugin\Repository\ChannelSeoSettingsRepository

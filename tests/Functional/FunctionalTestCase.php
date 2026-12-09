@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Akawaka\SyliusSEOPlugin\Functional;
 
+use Akawaka\SyliusSEOPlugin\Entity\ChannelSeoSettings;
 use Akawaka\SyliusSEOPlugin\Entity\ImageAlt;
 use Akawaka\SyliusSEOPlugin\Entity\RobotsTxt;
 use Akawaka\SyliusSEOPlugin\Entity\SeoMetadata;
@@ -73,5 +74,6 @@ abstract class FunctionalTestCase extends WebTestCase
         $em->createQuery('DELETE FROM ' . SeoMetadata::class)->execute();
         $em->createQuery('DELETE FROM ' . RobotsTxt::class)->execute();
         $em->createQuery('DELETE FROM ' . ImageAlt::class)->execute();
+        $em->createQuery('DELETE FROM ' . ChannelSeoSettings::class)->execute();
     }
 }

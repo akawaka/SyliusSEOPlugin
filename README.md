@@ -18,9 +18,10 @@ With strong expertise in PHP and Symfony, Akawaka builds web solutions tailored 
 - **Meta title and description** per product and taxon, translated per locale, edited in an **SEO tab** of the admin forms with a search result (SERP) preview and character counters.
 - **Default templates** per subject type (`{name} | {channel}`), used whenever a field is empty; the description is stripped of HTML and truncated.
 - **Canonical URL** (current URL by default, overridable) and **robots** (`index`/`noindex`, `follow`/`nofollow`).
-- **`hreflang` alternates** for every locale enabled in the channel.
+- **`hreflang` alternates** for every locale enabled in the channel, plus `x-default` (the channel default locale).
+- **Category listings**: a paginated page (`?page=N`) is its own canonical with a « Page N » title suffix; any filtered or sorted listing (any other query parameter, whatever the search plugin) is `noindex,follow` and canonicalised to the bare category.
 - **Open Graph and Twitter cards**, with the first product image as default picture.
-- **JSON-LD** structured data: `Organization`, `BreadcrumbList`, `Product` with `Offer` / `AggregateOffer` and `AggregateRating`.
+- **JSON-LD** structured data: `Organization`, `BreadcrumbList`, `Product` with `Offer` / `AggregateOffer` (with `itemCondition`) and `AggregateRating`; optional `brand`, `gtin`, `mpn`, `Review`, and the return policy and shipping rates of each channel (see [Structured data](#structured-data)).
 - **XML sitemap** (`/sitemap.xml`): paginated product and taxon sections with `hreflang` alternates and images; `noindex` pages are left out.
 - **`robots.txt`** per channel (`/robots.txt`), editable in the channel form, with a default content and an automatic `Sitemap:` line.
 - **Redirections** 301/302 managed in **SEO → Redirections**, applied when a URL answers 404, with hit counters. A 301 is created automatically when the slug of a product or taxon changes (existing chains are collapsed).
@@ -106,6 +107,26 @@ akawaka_sylius_seo:
 ```
 
 Available placeholders: `{name}`, `{description}`, `{channel}` and any property of the entity through `{subject.code}`; unknown placeholders render empty.
+
+## Structured data
+
+Sylius has no brand or GTIN field: point the plugin to the product attributes holding them. Accepted reviews are printed by default (5 at most, `reviews_limit: 0` disables them).
+
+```yaml
+akawaka_sylius_seo:
+    structured_data:
+        brand_attribute: brand      # product attribute code
+        gtin_attribute: ean
+        mpn_attribute: ~
+        reviews_limit: 5
+```
+
+The **return policy** and the **shipping rates** (Google Merchant listings) are edited by the administrators in **Configuration → Channels**, in the *Return policy and shipping* card of the channel form:
+
+- return window in days, countries where returns are accepted, and who pays the return shipping;
+- one line per shipping rate: destination country, cost (in the channel base currency) and delivery time in days. Add several lines for several carriers or countries; every line is printed as an `OfferShippingDetails` on the offers of the products of that channel.
+
+The rates are entered by hand: they are not computed from the Sylius shipping methods. A policy needs both a window and at least one country, otherwise it is not printed.
 
 ## CMS pages
 

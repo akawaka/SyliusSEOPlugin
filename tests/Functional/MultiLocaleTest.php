@@ -45,7 +45,7 @@ final class MultiLocaleTest extends FunctionalTestCase
         $hreflangs = $crawler->filter('link[rel="alternate"]')->each(static fn ($link): ?string => $link->attr('hreflang'));
         sort($hreflangs);
 
-        self::assertSame(['de-DE', 'en-US'], $hreflangs);
+        self::assertSame(['de-DE', 'en-US', 'x-default'], $hreflangs);
     }
 
     public function testSitemapEntriesCarryTheAlternatesAndSkipNoIndexLocalesOnly(): void

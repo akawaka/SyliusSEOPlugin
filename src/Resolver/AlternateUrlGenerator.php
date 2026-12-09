@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Exception\ExceptionInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RouterInterface;
 
-/** Builds hreflang alternates: one absolute URL per locale enabled in the channel. */
+/** Builds hreflang alternates: one absolute URL per locale enabled in the channel, plus x-default (the channel default locale). */
 final class AlternateUrlGenerator
 {
     public function __construct(private readonly RouterInterface $router)
@@ -22,12 +22,16 @@ final class AlternateUrlGenerator
     public function generate(object $subject, ChannelInterface $channel): array
     {
         $alternates = [];
+        $default = $channel->getDefaultLocale()?->getCode();
 
         foreach ($channel->getLocales() as $locale) {
             $code = $locale->getCode();
             $url = $this->urlFor($subject, (string) $code);
             if (null !== $url) {
                 $alternates[str_replace('_', '-', (string) $code)] = $url;
+                if ($code === $default) {
+                    $alternates['x-default'] = $url;
+                }
             }
         }
 

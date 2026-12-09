@@ -2,6 +2,7 @@ akawaka_seo:
     admin:
         title: SEO
         robots_txt: robots.txt
+        channel_settings: Return policy and shipping
         serp_preview: Search result preview
         default_template: Default template
     form:
@@ -36,6 +37,24 @@ akawaka_seo:
             label: Type
             permanent: 301 - Moved permanently
             temporary: 302 - Found (temporary)
+    channel_settings:
+        return_days: Return window (days)
+        return_days_help: Printed as a merchant return policy on the products. Leave empty to omit the policy.
+        return_countries: Countries where returns are accepted
+        return_fees:
+            label: Return shipping costs
+            free: Free returns
+            original_shipping: The customer pays the original shipping costs
+        shipping:
+            label: Shipping rates
+            help: One line per destination country and shipping rate (add several lines for several carriers or zones). Printed as shipping details on the products.
+            add: Add a shipping rate
+            country: Destination country
+            cost: Shipping cost
+            min_days: Minimum delivery time (days)
+            max_days: Maximum delivery time (days)
+    listing:
+        page: "Page %page%"
     audit:
         no_issue: No SEO issue found.
         use_name: Use the name
