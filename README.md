@@ -21,12 +21,13 @@ With strong expertise in PHP and Symfony, Akawaka builds web solutions tailored 
 - **`hreflang` alternates** for every locale enabled in the channel, plus `x-default` (the channel default locale).
 - **Category listings**: a paginated page (`?page=N`) is its own canonical with a « Page N » title suffix; any filtered or sorted listing (any other query parameter, whatever the search plugin) is `noindex,follow` and canonicalised to the bare category.
 - **Open Graph and Twitter cards**, with the first product image as default picture.
-- **JSON-LD** structured data: `Organization`, `BreadcrumbList`, `Product` with `Offer` / `AggregateOffer` (with `itemCondition`) and `AggregateRating`; optional `brand`, `gtin`, `mpn`, `Review`, and the return policy and shipping rates of each channel (see [Structured data](#structured-data)).
+- **JSON-LD** structured data: `Organization` and `WebSite` on the home page, `BreadcrumbList`, `Product` with `Offer` / `AggregateOffer` (with `itemCondition`) and `AggregateRating`; optional `brand`, `gtin`, `mpn`, `Review`, and the return policy and shipping rates of each channel (see [Structured data](#structured-data)).
 - **XML sitemap** (`/sitemap.xml`): paginated product and taxon sections with `hreflang` alternates and images; `noindex` pages are left out.
 - **`robots.txt`** per channel (`/robots.txt`), editable in the channel form, with a default content and an automatic `Sitemap:` line.
 - **Redirections** 301/302 managed in **SEO → Redirections**, applied when a URL answers 404, with hit counters. A 301 is created automatically when the slug of a product or taxon changes (existing chains are collapsed).
 - **SEO audit** (**SEO → SEO audit**): missing, too short or too long titles and descriptions, duplicated titles, `noindex` pages, products without image, per channel and locale. Product and taxon images lacking an alt text are listed one by one with an input and a button suggesting the name of the product or taxon. Titles, descriptions and `noindex` issues of products and taxons are editable in place too (a character counter shows the recommended length), and the **Save** button of the header writes every edited field. Alt texts are applied to the storefront `<img>` tags whatever the theme, by matching the image file, so no Sylius template is overridden.
 - **Akawaka CMS plugin integration** (optional, see [CMS pages](#cms-pages)).
+- **Akawaka OpenSearch plugin integration** (optional, see [Site search](#site-search)).
 - Rendered automatically in the `<head>` of the Sylius shop through a twig hook. Translations: English and French.
 
 
@@ -138,6 +139,10 @@ If the [Akawaka Sylius CMS plugin](https://github.com/akawaka/sylius-cms-plugin)
 - `Organization` and `BreadcrumbList` JSON-LD are added to the page.
 
 The SEO fields of a page (meta title, description, Open Graph image) stay edited in the CMS plugin, which also prints the meta tags, canonical and `hreflang` of its pages: this plugin does not duplicate them.
+
+## Site search
+
+If the [Akawaka Sylius OpenSearch plugin](https://github.com/akawaka/sylius-open-search-plugin) is installed, the `WebSite` JSON-LD of the home page declares its search page as a `SearchAction` (sitelinks search box): `/{locale}/search?q={search_term_string}`. Nothing is required: the integration is enabled when the OpenSearch bundle is registered, the route is read from it and the SEO plugin never depends on it. Without it the home page still prints `Organization` and `WebSite`, without the search action.
 
 ## Theming
 

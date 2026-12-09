@@ -6,6 +6,7 @@ namespace Akawaka\SyliusSEOPlugin\Resolver;
 
 use Akawaka\SyliusSEOPlugin\Enum\ReturnFees;
 use Akawaka\SyliusSEOPlugin\Integration\Cms\CmsPages;
+use Akawaka\SyliusSEOPlugin\Integration\OpenSearch\SearchPage;
 use Akawaka\SyliusSEOPlugin\Model\ResolvedSeoMetadata;
 use Akawaka\SyliusSEOPlugin\Settings\ChannelSeoSettingsManager;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
@@ -35,7 +36,38 @@ final class JsonLdBuilder
         /** @var array{brand_attribute?: ?string, gtin_attribute?: ?string, mpn_attribute?: ?string, reviews_limit?: int} */
         private readonly array $options,
         private readonly ChannelSeoSettingsManager $settings,
+        private readonly ?SearchPage $searchPage = null,
     ) {
+    }
+
+    /**
+     * The site-wide nodes of the home page: Organization and WebSite, the latter with a SearchAction
+     * when the OpenSearch plugin provides a search page.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function buildSite(): array
+    {
+        $channel = $this->channelContext->getChannel();
+        \assert($channel instanceof ChannelInterface);
+
+        $website = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            'name' => $channel->getName(),
+            'url' => $this->url('sylius_shop_homepage'),
+        ];
+
+        $searchUrl = $this->searchPage?->urlTemplate();
+        if (null !== $searchUrl) {
+            $website['potentialAction'] = [
+                '@type' => 'SearchAction',
+                'target' => ['@type' => 'EntryPoint', 'urlTemplate' => $searchUrl],
+                'query-input' => 'required name=search_term_string',
+            ];
+        }
+
+        return [$this->organization($channel), array_filter($website)];
     }
 
     /** @return list<array<string, mixed>> */
