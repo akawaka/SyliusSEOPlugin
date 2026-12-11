@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace AKAWAKA\SyliusSEOPlugin\Migrations;
 
 use Doctrine\DBAL\Schema\Schema;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\Migrations\AbstractMigration;
 
 final class Version20261018150000 extends AbstractMigration
 {
+    use SeoTableTrait;
+
     public function getDescription(): string
     {
         return 'Create the SEO metadata table';
@@ -16,11 +19,23 @@ final class Version20261018150000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('CREATE TABLE akawaka_seo_metadata (id INT AUTO_INCREMENT NOT NULL, subject_type VARCHAR(50) NOT NULL, subject_id INT NOT NULL, locale VARCHAR(10) NOT NULL, meta_title VARCHAR(255) DEFAULT NULL, meta_description LONGTEXT DEFAULT NULL, canonical_url VARCHAR(2048) DEFAULT NULL, robots_index TINYINT(1) NOT NULL, robots_follow TINYINT(1) NOT NULL, og_title VARCHAR(255) DEFAULT NULL, og_description LONGTEXT DEFAULT NULL, og_image VARCHAR(2048) DEFAULT NULL, UNIQUE INDEX akawaka_seo_subject_locale (subject_type, subject_id, locale), PRIMARY KEY (id)) DEFAULT CHARACTER SET UTF8');
+        $table = $this->createTableWithId($schema, 'akawaka_seo_metadata');
+        $table->addColumn('subject_type', Types::STRING, ['length' => 50]);
+        $table->addColumn('subject_id', Types::INTEGER);
+        $table->addColumn('locale', Types::STRING, ['length' => 10]);
+        $table->addColumn('meta_title', Types::STRING, ['length' => 255, 'notnull' => false]);
+        $table->addColumn('meta_description', Types::TEXT, ['notnull' => false]);
+        $table->addColumn('canonical_url', Types::STRING, ['length' => 2048, 'notnull' => false]);
+        $table->addColumn('robots_index', Types::BOOLEAN);
+        $table->addColumn('robots_follow', Types::BOOLEAN);
+        $table->addColumn('og_title', Types::STRING, ['length' => 255, 'notnull' => false]);
+        $table->addColumn('og_description', Types::TEXT, ['notnull' => false]);
+        $table->addColumn('og_image', Types::STRING, ['length' => 2048, 'notnull' => false]);
+        $table->addUniqueIndex(['subject_type', 'subject_id', 'locale'], 'akawaka_seo_subject_locale');
     }
 
     public function down(Schema $schema): void
     {
-        $this->addSql('DROP TABLE akawaka_seo_metadata');
+        $this->dropTableWithId($schema, 'akawaka_seo_metadata');
     }
 }

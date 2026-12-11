@@ -12,6 +12,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: RedirectRepository::class)]
 #[ORM\Table(name: 'akawaka_seo_redirect')]
+#[ORM\UniqueConstraint(name: 'UNIQ_AKAWAKA_SEO_REDIRECT_SOURCE', columns: ['source_path'])]
 #[UniqueEntity(fields: ['sourcePath'], message: 'akawaka_seo.redirect.source_path.unique', groups: ['akawaka_seo'])]
 class Redirect implements RedirectInterface
 {
@@ -20,7 +21,7 @@ class Redirect implements RedirectInterface
     #[ORM\Column(type: 'integer')]
     private ?int $id = null;
 
-    #[ORM\Column(name: 'source_path', type: 'string', length: 255, unique: true)]
+    #[ORM\Column(name: 'source_path', type: 'string', length: 255)]
     #[Assert\NotBlank(groups: ['akawaka_seo'])]
     #[Assert\Length(max: 255, groups: ['akawaka_seo'])]
     #[Assert\Regex(pattern: '#^/#', message: 'akawaka_seo.redirect.source_path.slash', groups: ['akawaka_seo'])]

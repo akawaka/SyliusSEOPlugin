@@ -10,6 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 /** Custom robots.txt content of one channel; no row means the default content is served. */
 #[ORM\Entity(repositoryClass: RobotsTxtRepository::class)]
 #[ORM\Table(name: 'akawaka_seo_robots_txt')]
+#[ORM\UniqueConstraint(name: 'UNIQ_AKAWAKA_SEO_ROBOTS_CHANNEL', columns: ['channel_code'])]
 class RobotsTxt implements RobotsTxtInterface
 {
     #[ORM\Id]
@@ -17,7 +18,7 @@ class RobotsTxt implements RobotsTxtInterface
     #[ORM\Column(type: 'integer')]
     private ?int $id = null;
 
-    #[ORM\Column(name: 'channel_code', type: 'string', length: 255, unique: true)]
+    #[ORM\Column(name: 'channel_code', type: 'string', length: 255)]
     private string $channelCode;
 
     #[ORM\Column(type: 'text')]

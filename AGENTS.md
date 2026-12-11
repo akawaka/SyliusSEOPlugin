@@ -62,6 +62,7 @@ Sylius 2 plugin (`AKAWAKA\SyliusSEOPlugin`) providing SEO metadata for the store
 - Stored `SeoMetadata` only holds **overrides**: a null or blank field falls back to the configured template of the subject type. Never copy the resolved value into the database.
 - All head values go through `SeoMetadataResolver`; templates (`templates/shop`) only render a `ResolvedSeoMetadata`, they contain no fallback logic.
 - Keep the plugin compatible with multi-tenant platforms: entities overridable, no SQL outside the ORM, no global state.
+- Migrations (`src/Migrations`) must run on MySQL/MariaDB and PostgreSQL: write them with the DBAL Schema API (`Schema`, `Table`, `Types`), never with raw `addSql()`. Create tables through `SeoTableTrait::createTableWithId()` (auto-increment id, or an `<table>_id_seq` sequence on PostgreSQL; utf8mb4 on MySQL), and name unique indexes in the entity (`ORM\UniqueConstraint`) with the same name as in the migration, so `doctrine:schema:update --dump-sql` stays empty.
 
 ## Workflow / state machine
 

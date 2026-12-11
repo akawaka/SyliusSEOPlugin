@@ -11,6 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 /** Merchant SEO settings of one channel (return policy, shipping rates); no row means nothing is configured. */
 #[ORM\Entity(repositoryClass: ChannelSeoSettingsRepository::class)]
 #[ORM\Table(name: 'akawaka_seo_channel_settings')]
+#[ORM\UniqueConstraint(name: 'UNIQ_AKAWAKA_SEO_CHANNEL_SETTINGS_CODE', columns: ['channel_code'])]
 class ChannelSeoSettings implements ChannelSeoSettingsInterface
 {
     #[ORM\Id]
@@ -18,7 +19,7 @@ class ChannelSeoSettings implements ChannelSeoSettingsInterface
     #[ORM\Column(type: 'integer')]
     private ?int $id = null;
 
-    #[ORM\Column(name: 'channel_code', type: 'string', length: 255, unique: true)]
+    #[ORM\Column(name: 'channel_code', type: 'string', length: 255)]
     private string $channelCode;
 
     #[ORM\Column(name: 'return_days', type: 'integer', nullable: true)]
